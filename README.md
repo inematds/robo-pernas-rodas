@@ -41,7 +41,7 @@ O robô não usa IA nem serviço de internet.
 
 Este kit serve para você construir um robô que anda e roda, sabendo antes o que comprar, o que imprimir e onde vai cada fio. Para isso, você recebe:
 
-- **[15 peças para imprimir e 1 cupom de teste](mecanica/)**: cada uma num arquivo STL, já deitada do lado certo.
+- **[15 modelos de peça e 1 cupom de teste](mecanica/)**: dão as 20 peças de um robô, cada modelo num arquivo STL, já deitada do lado certo.
 - **[8 mesas prontas](mecanica/mesas/)**: as peças já arrumadas para mesa de 220 mm, em 3MF.
 - **[Manual da mecânica](mecanica/README.md)**: impressão, parafusos, montagem com 7 figuras e o esforço de cada junta.
 - **[Manual da eletrônica](eletronica/README.md)**: esquema, tabela fio a fio, consumo e a ordem segura da primeira ligação.
@@ -58,7 +58,7 @@ Este kit serve para você construir um robô que anda e roda, sabendo antes o qu
 Para só imprimir e montar, baixe as mesas e siga os manuais. Para mudar o desenho ou gravar o programa:
 
 - **Desenho:** Python 3.12 e as bibliotecas de [`requirements.txt`](requirements.txt). A geometria usa `manifold3d`, que entrega malha fechada por construção. O Blender é opcional, só para render realista (`cad/cenas.py`).
-- **Programa:** `arduino-cli` com o núcleo `esp32:esp32` (testado no 3.3.12). Nenhuma biblioteca extra.
+- **Programa:** `arduino-cli` ou Arduino IDE, com o núcleo `esp32:esp32` (testado no 3.3.12). Nenhuma biblioteca extra. A instalação do zero está em [Gravar o programa](eletronica/README.md#gravar-o-programa).
 - **Testes:** `g++` com C++17.
 
 | Pasta | Conteúdo |
@@ -96,7 +96,7 @@ Para só imprimir e montar, baixe as mesas e siga os manuais. Para mudar o desen
 | | |
 |---|---|
 | Desenho 3D | passou em todos os testes do [verificador](mecanica/verificacao-saida.txt) em 01/01/2027 |
-| Programa | compila para o ESP32; 20 testes passam no computador |
+| Programa | compila para o ESP32; 22 testes passam no computador |
 | Impressão, montagem, fiação, robô andando | **não feitos** |
 
 O que só a bancada vai dizer: folga real dos encaixes, aderência da borracha, aquecimento dos servos, flexão do plástico e tranco do passo.

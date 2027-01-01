@@ -191,8 +191,24 @@ struct Bateria {
     v = v == 0 ? medida : v + (medida - v) * lim(dt / 0.5f, 0, 1);
     baixo_ = v < 9.9f ? baixo_ + dt : 0;            // 3,3 V por célula, por 2 s: queda rápida de partida não conta
     if (baixo_ > 2) estado = CORTE;
-    else if (estado != CORTE) estado = v < 10.5f ? AVISO : OK;
+    else if (estado == CORTE) { if (v > 10.8f) estado = OK; }        // só sai do corte com bateria trocada ou carregada
+    else estado = v < 10.5f ? AVISO : OK;
   }
+};
+
+// ---- roda travada: manda girar e o encoder não conta --------------------------------------------------------------
+struct Travada {
+  float t_[2] = {0, 0};
+  // true = uma roda está com força e parada há mais de 1 s: quem chama desarma
+  bool passo(const float pwm[2], const float medido[2], float dt) {
+    bool r = false;
+    for (int s = 0; s < 2; s++) {
+      t_[s] = fabsf(pwm[s]) > 0.35f && fabsf(medido[s]) < 0.15f ? t_[s] + dt : 0;
+      r |= t_[s] > 1.0f;
+    }
+    return r;
+  }
+  void zera() { t_[0] = t_[1] = 0; }
 };
 
 }  // namespace robo

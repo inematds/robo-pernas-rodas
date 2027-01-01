@@ -75,6 +75,14 @@ int main(int n, char** a) {
   bool ok = b.estado == Bateria::OK; for (int i = 0; i < 25; i++) b.passo(9.5f, .02f);
   ok &= b.estado != Bateria::CORTE; for (int i = 0; i < 250; i++) b.passo(9.5f, .02f);
   TESTE("bateria: pico curto nao corta, queda longa corta", ok && b.estado == Bateria::CORTE);
+  for (int i = 0; i < 400; i++) b.passo(10.2f, .02f);
+  ok = b.estado == Bateria::CORTE; for (int i = 0; i < 400; i++) b.passo(12.3f, .02f);
+  TESTE("bateria: corte so sai com bateria carregada", ok && b.estado == Bateria::OK);
+  Travada tv; float forca[2] = {.6f, .6f}, gira[2] = {1, 1}, presa[2] = {1, 0}; bool cedo = false, tarde = false;
+  for (int i = 0; i < 200; i++) cedo |= tv.passo(forca, gira, .02f);
+  for (int i = 0; i < 40; i++) cedo |= tv.passo(forca, presa, .02f);
+  for (int i = 0; i < 20; i++) tarde |= tv.passo(forca, presa, .02f);
+  TESTE("roda travada: desarma em 1 s, e nao antes", !cedo && tarde);
   ControlePI p; float w = 0; for (int i = 0; i < 300; i++) { float u = p.passo(1.0f, w, .02f, 12.57f); w += ((u * 12.57f * .8f) - w) * .02f / .08f; }
   printf("       PI: pediu 1,00 rad/s, ficou em %.3f\n", w);
   TESTE("PI segura 1 rad/s com motor 20% mais fraco", fabsf(w - 1) < .05f);

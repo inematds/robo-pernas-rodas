@@ -276,7 +276,7 @@ def cupom():
     chapa = cx(8, 76, -B_Y, B_Y, -FUNDO, 0)
     f = garfo_furos()
     fu = [(f ^ cx(-20, 20, -20, 20, G_ZH0 - 1, 60)).translate([24, 0, -50]), cil(ROL_D + .15, -4, 1, 42, 6, 48), cil(7.4, -9, 1, 42, 6, 32),
-          cil(MOT_RESSALTO_D + .6, -9, 1, 62, 0, 32), *[cil(3.4, -9, 1, 62 + s * 8.5, 0, 20) for s in (-1, 1)],
+          cil(MOT_RESSALTO_D + .6, -9, 1, 62, 0, 32), *[cil(3.4, -9, 1, 62 + s * MOT_FUROS / 2, 0, 20) for s in (-1, 1)],
           cil(2.6, -9, 1, 42, -7, 20),
           (cil(MOT_EIXO_D + .2, -9, 1, 0, 0, 32) - cx(MOT_EIXO_CHATO - 2 + .1, 9, -9, 9, -20, 20)).translate([50, -9, 0])]
     return soma(parte, cx(3, 9, -B_Y, B_Y, -FUNDO, 0), chapa) - soma(*fu)

@@ -125,6 +125,11 @@ Monte a perna no chassi como qualquer junta. O parafuso do rolamento fica por de
 
 Monte fora do corpo: coxa, fêmur, canela. O fêmur é igual dos dois lados. **Coxa e canela têm lado** (`esq` e `dir`). O disco de todos os servos da perna fica virado para fora do robô.
 
+Para fechar a canela:
+
+1. **Tampa:** passe o cabo do joelho por dentro da canela, saindo pelo rasgo de cima. Encaixe a tampa no rebaixo, com o lado largo perto do servo, e prenda com 2 parafusos M3 × 10 nas duas torres. Os parafusos rosqueiam no plástico.
+2. **Ponteira de borracha:** vista a ponteira de TPU na espiga da ponta, com o lado largo para cima, até encostar na canela. Passe o parafuso M2 × 25 de um lado ao outro, pelo furo que atravessa borracha e espiga, e ponha a porca. Furo fechado pela impressão? Abra com uma broca de 2 mm.
+
 ### 5. Pernas no corpo
 ![Pernas no corpo](imagens/passo-05-pernas-no-corpo.jpg)
 
@@ -151,7 +156,7 @@ Saída completa em [`verificacao-saida.txt`](verificacao-saida.txt). Para repeti
 | Peça batendo em peça, com servos, motores, bateria e placas no lugar | nenhuma, em 154 posições |
 | Folga entre partes móveis nas posições de trabalho | 1,0 mm ou mais |
 | O teste enxerga defeito? | sim: com o joelho a 150° ele acusa o choque |
-| Equilíbrio com uma ponta no ar | o centro de massa fica 13 mm dentro do triângulo de apoio |
+| Equilíbrio com uma ponta no ar | o centro de massa fica 13 mm dentro do triângulo de apoio, na altura de trabalho (quadril a 120 mm do chão); com o quadril a 112 mm, 11 mm |
 | Equilíbrio no modo RODA | 16,3 mm dentro |
 | Cinemática (a conta que leva a ponta ao lugar) | ida e volta com erro menor que 0,000001 mm |
 

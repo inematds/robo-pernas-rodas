@@ -39,7 +39,7 @@ Estas três peças concentram o custo, e por isso **não dou um total**.
 | Disco de alumínio 25T, 20 mm, 4 furos M3 | 8 | R$ 8,50 cada na [Tech Sul](https://techsuleletronicos.com.br/product/horn-disco-metalico-20mm-25t-para-servo-motor/) |
 | Rolamento 623ZZ (3 × 10 × 4 mm) | 8 | R$ 4,99 cada na [Saravati](https://www.saravati.com.br/rolamento-623zz-3x10x4mm-blindagem-de-aco.html) |
 | Esfera de aço de 16 mm | 1 | R$ 29,90 com 10 na [Intebra](https://loja.intebra.com.br/produtos/esfera-de-aco-cromo-16mm-10-unidades-p0ycf/), esgotada na data |
-| Parafusos, porcas e arruelas M3 | | quantidades na [tabela da mecânica](mecanica/README.md#parafusos-e-peças-pequenas) |
+| Parafusos, porcas e arruelas M3, e 2 parafusos M2 × 25 com porca | | quantidades na [tabela da mecânica](mecanica/README.md#parafusos-e-peças-pequenas) |
 | Filamento PETG | cerca de 760 g | compre 1 kg |
 | Filamento TPU 95A | cerca de 40 g | |
 

@@ -13,6 +13,7 @@ using namespace robo;
 static Robo bot;
 static ControlePI pi_[2];
 static Bateria bat;
+static Travada trava;
 static Preferences mem;
 static WebServer web(80);
 static float ajuste[2][4];
@@ -50,7 +51,7 @@ static void motor(int s, float u) {
 static void IRAM_ATTR isr_e() { enc[0] += digitalRead(PIN_ENC_EA) == digitalRead(PIN_ENC_EB) ? 1 : -1; }
 static void IRAM_ATTR isr_d() { enc[1] += digitalRead(PIN_ENC_DA) == digitalRead(PIN_ENC_DB) ? 1 : -1; }
 
-static void solta() { digitalWrite(PIN_OE, HIGH); digitalWrite(PIN_STBY, LOW); motor(0, 0); motor(1, 0); pi_[0].soma = pi_[1].soma = 0; }
+static void solta() { digitalWrite(PIN_OE, HIGH); digitalWrite(PIN_STBY, LOW); motor(0, 0); motor(1, 0); pi_[0].soma = pi_[1].soma = 0; trava.zera(); }
 static void desarma(const char* por) { bot.desarmar(); centro = false; solta(); Serial.printf("DESARMADO: %s\n", por); }
 
 static bool escreve_servos() {
@@ -60,9 +61,16 @@ static bool escreve_servos() {
   return ok;
 }
 
+// nada recebe força (armar, centro, teste de motor) com bateria baixa ou sem bateria
+static bool bateria_ok() {
+  if (bat.estado != Bateria::CORTE && bat.v >= 10.5f) return true;
+  Serial.printf("bateria em %.1f V: ligue ou carregue antes\n", bat.v);
+  return false;
+}
+
 static void arma() {
   if (!pca_ok) { Serial.println("PCA9685 nao respondeu no I2C: confira SDA, SCL e 3V3"); return; }
-  if (bat.estado == Bateria::CORTE || bat.v < 10.5f) { Serial.printf("bateria em %.1f V: carregue antes de armar\n", bat.v); return; }
+  if (!bateria_ok()) return;
   centro = false; bot.v_cmd = bot.w_cmd = 0;
   if (bot.modo != DESARMADO) bot.desarmar();
   bot.armar();
@@ -80,6 +88,7 @@ static void estado(char* b, size_t n) {
 // ---------------- testa um motor por vez, com as rodas no ar -----------------------------------------------------------
 static void testa_motores() {
   if (bot.modo != DESARMADO) { Serial.println("desarme antes (d)"); return; }
+  if (!bateria_ok()) return;
   digitalWrite(PIN_STBY, HIGH);
   for (int s = 0; s < 2; s++) {
     long a = enc[s]; motor(s, 0.35f); delay(700); motor(s, 0); delay(200);
@@ -98,6 +107,7 @@ static void comando(const String& l) {
     case 'd': desarma("pedido"); break;
     case 'c':
       if (!pca_ok) { Serial.println("PCA9685 nao respondeu"); break; }
+      if (!bateria_ok()) break;
       bot.desarmar(); digitalWrite(PIN_STBY, LOW); centro = true; escreve_servos(); digitalWrite(PIN_OE, LOW);
       Serial.println("CENTRO: giro 30, coxa +30, joelho 69, quadril 40 graus. Monte os discos assim."); break;
     case 'p': if (sscanf(l.c_str() + 1, "%f %f", &x, &y) >= 1) { bot.v_cmd = x; bot.w_cmd = y; ultimo_cmd = millis(); } break;
@@ -165,10 +175,12 @@ void loop() {
     e_ant[s] = e;
     med[s] += (w - med[s]) * 0.35f;
   }
+  if (bat.estado == Bateria::CORTE && (centro || bot.modo != DESARMADO)) { desarma("bateria baixa"); return; }
   if (bot.modo == DESARMADO) return;
-  if (bat.estado == Bateria::CORTE) { desarma("bateria baixa"); return; }
   if (millis() - ultimo_cmd > PARADA_SEM_COMANDO_MS) bot.v_cmd = bot.w_cmd = 0;
   bot.tick(dt);
   if (!escreve_servos()) { desarma("I2C falhou"); return; }
-  for (int s = 0; s < 2; s++) motor(s, pi_[s].passo(bot.alvo.roda[s], med[s], dt, MOTOR_RAD_S_MAX));
+  float u[2];
+  for (int s = 0; s < 2; s++) { u[s] = pi_[s].passo(bot.alvo.roda[s], med[s], dt, MOTOR_RAD_S_MAX); motor(s, u[s]); }
+  if (trava.passo(u, med, dt)) desarma("roda travada ou encoder sem sinal");
 }

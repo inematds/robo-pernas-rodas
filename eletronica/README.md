@@ -56,7 +56,7 @@ O cabo do servo tem 30 cm. Use extensão de 30 cm nas 2 coxas e nos 2 joelhos.
 | Modo PASSO | 2,0 A | 0,2 A | 1,7 A | cerca de 1 h |
 | Modo RODA | 0,3 A | 0,4 A | 0,8 A | cerca de 2 h |
 | Esforço: 2 servos e 2 motores travados | 6,2 A | 1,8 A | 5,9 A | (segundos) |
-| Tudo travado ao mesmo tempo | 16,8 A | 1,8 A | 12,6 A | o fusível abre |
+| Tudo travado ao mesmo tempo | 16,8 A | 1,8 A | 12,6 A | **desarme na hora**: o conversor desliga ou esquenta, e o fusível pode demorar |
 
 É uma estimativa: a corrente cresce com o esforço que saiu do cálculo mecânico, mais 0,15 A por servo em movimento (valor suposto). A conta está em [`consumo.py`](consumo.py). **Meça na bancada.**
 
@@ -65,34 +65,54 @@ Por que conversor de 10 A: o pior uso previsto pede 6,2 A. Com 10 A sobra margem
 ## Cuidados com a bateria
 
 - LiPo não perdoa: carregue em carregador próprio, com balanceador, numa superfície que não pega fogo, com você por perto.
-- O fusível fica **a menos de 10 cm** da bateria. Sem ele, um curto vira incêndio.
-- O programa avisa abaixo de 10,5 V e solta tudo se ficar 2 segundos abaixo de 9,9 V (3,3 V por célula). Ponha também um alarme de célula, daqueles que apitam.
+- O fusível fica **a menos de 10 cm** da bateria. Ele existe para o **curto-circuito**, quando passam dezenas de amperes e ele abre rápido.
+- **O fusível não protege os servos travados.** Um fusível de 10 A pode aguentar 12 A por minutos. Robô preso, servo zumbindo ou cheiro de quente: aperte DESARMAR ou o interruptor. O programa não sabe quando um servo trava.
+- Roda travada o programa percebe: se ela recebe força e não gira por 1 segundo, ele desarma tudo.
+- Abaixo de 10,5 V ele não arma, não centra os servos e não testa motor. Já ligado, solta tudo se ficar 2 segundos abaixo de 9,9 V (3,3 V por célula). Ponha também um alarme de célula, daqueles que apitam.
 - Solde e mexa em fios com a bateria desconectada.
 
 ## Gravar o programa
 
+**Prefere janela a comando?** Instale o [Arduino IDE](https://www.arduino.cc/en/software), siga a [instalação do suporte ao ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html) (versão 3.3.12, a testada), abra `firmware/robo_pernas_rodas/robo_pernas_rodas.ino`, escolha a placa "ESP32 Dev Module", a porta que aparece ao ligar o cabo, e aperte Carregar. O Monitor Serial fica em 115200.
+
+Pelo terminal (Linux ou Mac), num computador limpo:
+
 ```bash
-arduino-cli core install esp32:esp32
-# antes: troque WIFI_SENHA em firmware/robo_pernas_rodas/config.h
+# 1. a ferramenta
+mkdir -p ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=~/.local/bin sh
+export PATH="$HOME/.local/bin:$PATH"
+# 2. o suporte ao ESP32 (baixa centenas de MB)
+URL=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core update-index --additional-urls $URL
+arduino-cli core install esp32:esp32@3.3.12 --additional-urls $URL   # a versão testada
+# 3. a senha: troque WIFI_SENHA em firmware/robo_pernas_rodas/config.h
 arduino-cli compile --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
-arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
-arduino-cli monitor -p /dev/ttyUSB0 -c baudrate=115200
+# 4. a porta: ligue o cabo USB e veja o nome (ttyUSB0, ttyACM0, cu.usbserial…)
+arduino-cli board list
+PORTA=/dev/ttyUSB0
+arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
+arduino-cli monitor -p $PORTA -c baudrate=115200
 ```
+
+A porta não aparece? O cabo pode ser só de carga: troque. Apareceu "permission denied" no Linux: `sudo usermod -aG dialout $USER`, saia da sessão e entre de novo.
 
 Não precisa instalar biblioteca. Conferido com o núcleo esp32 3.3.12: ocupa 76% do programa e 15% da memória.
 
 ## Ligar pela primeira vez, nesta ordem
 
-Deixe o robô num suporte, com **pés e rodas no ar**, em todos os testes até o 7.
+**Regra do cabo USB:** o ESP32 recebe energia por um lugar só. **Enquanto o cabo USB estiver ligado, deixe solto o fio de 5 V que vai ao ESP32.** O GND continua ligado, e a bateria alimenta o resto. Para usar o robô sem cabo: desligue tudo, tire o USB e só então ligue o fio de 5 V.
+
+Com o robô montado, deixe-o num suporte, com **pés e rodas no ar**, até o teste 7.
 
 1. **Sem placas:** ligue a bateria e meça a saída dos conversores. Ajuste um em 6,0 V e o outro em 5,0 V. Desligue.
-2. **Só o ESP32, pelo USB:** o monitor mostra `PCA9685 ok`. Se mostrar `AUSENTE`, confira SDA, SCL e 3V3.
-3. **Um servo por vez, fora do robô:** comando `c`. Ele vai para o centro e para.
-4. **Motores:** comando `z`. Cada um gira por menos de 1 segundo. Tem de ser **para a frente**. Girou ao contrário, troque `SINAL_MOTOR`; encoder invertido, troque `SINAL_ENC`, em `config.h`.
+2. **ESP32 e PCA9685, sem bateria e sem servo:** ligue entre as duas placas só `3V3`, `GND`, `SDA`, `SCL` e `OE`. Ponha o cabo USB. O monitor mostra `PCA9685 ok`. Se mostrar `AUSENTE`, confira esses 5 fios.
+3. **Um servo por vez, fora do robô:** com tudo desligado, ligue o conversor de 6 V ao `V+` e o divisor da bateria ao pino 36. Fio de 5 V do ESP32 solto, cabo USB no lugar, bateria ligada. Comando `c`: o servo vai para o centro e para. Respondeu `bateria em 0.0 V`? O divisor não está ligado.
+4. **Motores:** ligue o TB6612, os motores e os encoders. Comando `z`. Cada um gira por menos de 1 segundo. Tem de ser **para a frente**. Girou ao contrário, troque `SINAL_MOTOR`; encoder invertido, troque `SINAL_ENC`, em `config.h`.
 5. **Juntas:** com o robô montado, `c` de novo. Acerte cada junta com `j <lado> <junta> <graus>` (lado 0 esquerda, 1 direita; junta 0 giro, 1 coxa, 2 joelho, 3 quadril) e grave com `g`.
 6. **Bateria:** comando `?`. O valor tem de bater com o multímetro.
-7. **Armar no suporte:** comando `a`, depois `p 20 0`. As pernas andam no ar. Uma junta foi para o lado errado? Desarme com `d` e troque o sinal dela em `SINAL`, no `nucleo.h`.
-8. **No chão**, com a mão perto do interruptor.
+7. **Armar no suporte, ainda pelo cabo:** comando `a`, depois `p 20 0`. As pernas andam no ar. Uma junta foi para o lado errado? Desarme com `d` e troque o sinal dela em `SINAL`, no `nucleo.h`.
+8. **No chão**, sem o cabo (veja a regra do USB), pelo celular e com a mão perto do interruptor.
 
 ## Comandos
 
@@ -115,7 +135,7 @@ No celular: entre na rede `robo-pernas-rodas` e abra `http://192.168.4.1`. Segur
 ## Testado sem hardware
 
 ```bash
-bash firmware/teste/rodar.sh                 # 20 testes da lógica, no PC
+bash firmware/teste/rodar.sh                 # 22 testes da lógica, no PC
 .venv/bin/python cad/conferir_firmware.py    # passa a trajetória do programa pelo desenho 3D
 ```
 

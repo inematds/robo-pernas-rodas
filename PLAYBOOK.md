@@ -57,8 +57,10 @@ robo-pernas-rodas/
 ```bash
 git clone https://github.com/inematds/robo-pernas-rodas.git && cd robo-pernas-rodas
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-arduino-cli core install esp32:esp32
 ```
+
+A ferramenta do ESP32 só é usada no passo 5. Para instalar num computador limpo, siga [Gravar o programa](eletronica/README.md#gravar-o-programa), itens 1 e 2.
+
 Conferência: `.venv/bin/python -c "import manifold3d, trimesh; print('ok')"` → `ok`
 
 ### Passo 2 · Medir e escrever as medidas 🧠
@@ -140,7 +142,7 @@ Conferência: o servo entra sem forçar, os 4 furos batem com o disco e o rolame
 
 Monte a parte elétrica **fora do robô** e faça os testes 1 a 4 de [Ligar pela primeira vez](eletronica/README.md#ligar-pela-primeira-vez-nesta-ordem).
 
-Conferência: 6,0 V e 5,0 V no multímetro; `PCA9685 ok` no monitor; cada motor para a frente.
+Conferência: 6,0 V e 5,0 V no multímetro; `PCA9685 ok` no monitor, com ESP32 e PCA9685 ligados; cada motor para a frente.
 
 ### Passo 8 · Montar 🧠 (não feito ainda)
 
@@ -166,7 +168,8 @@ Não há nada agendado: o programa roda dentro do robô. Para acompanhar, use o 
 | `FALHOU 1 malha fechada` | duas formas se tocam só numa aresta: sobreponha 1 mm |
 | `PCA9685 AUSENTE` | SDA e SCL trocados, ou falta 3,3 V no `VCC` |
 | `encoder invertido` | troque `SINAL_ENC` em `config.h` |
-| `bateria em … V: carregue antes de armar` | abaixo de 10,5 V ele não arma |
+| `bateria em … V: ligue ou carregue antes` | abaixo de 10,5 V ele não arma nem move nada |
+| `DESARMADO: roda travada ou encoder sem sinal` | solte a roda; se ela gira livre, confira o encoder e o divisor |
 | ESP32 reinicia quando os servos mexem | o conversor de 6 V não dá conta, ou falta o capacitor de 1000 µF |
 
 O histórico do que já quebrou está em [FALHAS.md](FALHAS.md).
