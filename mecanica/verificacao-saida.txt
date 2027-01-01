@@ -6,8 +6,8 @@ PASSOU 4 apoio na mesa — menor: (174, 'ponteira')
 PASSOU 5 sem interferência no curso — 154 poses, 0 com choque
 PASSOU 5b folga entre partes móveis nas poses de trabalho — menor 1.0 mm: femur × canela-dir em em pé
 PASSOU 6 controle negativo — joelho a 150° tem de bater fêmur × canela: [('femur@femure', 'canela-esq@canelae', 2257.2)]
-PASSOU 7 equilíbrio com uma ponta no ar — [(112, 11.5), (120, 14.1)]
-PASSOU 8 torque ≤ 25% do travamento (32 kgf·cm a 6 V) — pior junta 6.43 kgf·cm; em {'coxa': 6.04, 'joelho': 2.59, 'quadril': 2.05}
-PASSOU 9 modo roda estável e pontas no ar — {'margem_mm': 16.7, 'cm': [70.8, -0.1, 13.4], 'carga_esfera_pct': 79, 'ponta_acima_do_chao': 45.8}
+PASSOU 7 equilíbrio com uma ponta no ar — [(112, 10.7), (120, 13.4)]
+PASSOU 8 torque ≤ 25% do travamento (32 kgf·cm a 6 V) — pior junta 6.42 kgf·cm; em {'coxa': 6.04, 'joelho': 2.59, 'quadril': 2.06}
+PASSOU 9 modo roda estável e pontas no ar — {'margem_mm': 16.3, 'cm': [71.0, -0.1, 13.4], 'carga_esfera_pct': 79, 'ponta_acima_do_chao': 45.8}
 PASSOU 10 cinemática inversa = direta — erro 5.7e-14 mm
-TUDO PASSOU · massa 1904 g · 4 s
+TUDO PASSOU · massa 1897 g · 4 s

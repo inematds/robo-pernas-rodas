@@ -43,8 +43,8 @@
    62.5,
    32.7
   ],
-  "volume_mm3": 40179,
-  "massa_g": 43.4,
+  "volume_mm3": 40120,
+  "massa_g": 43.3,
   "partes": 1
  },
  "coxa-dir": {
@@ -55,8 +55,8 @@
    62.5,
    32.7
   ],
-  "volume_mm3": 40179,
-  "massa_g": 43.4,
+  "volume_mm3": 40120,
+  "massa_g": 43.3,
   "partes": 1
  },
  "femur": {
@@ -64,11 +64,11 @@
   "qtd": 2,
   "dim": [
    90.0,
-   62.5,
+   61.0,
    30.0
   ],
-  "volume_mm3": 35568,
-  "massa_g": 38.4,
+  "volume_mm3": 35118,
+  "massa_g": 37.9,
   "partes": 1
  },
  "canela-esq": {
@@ -136,11 +136,11 @@
   "qtd": 2,
   "dim": [
    115.0,
-   62.5,
+   61.0,
    32.0
   ],
-  "volume_mm3": 51365,
-  "massa_g": 55.4,
+  "volume_mm3": 48988,
+  "massa_g": 52.9,
   "partes": 1
  },
  "roda": {
@@ -187,8 +187,8 @@
    26.6,
    17.0
   ],
-  "volume_mm3": 15051,
-  "massa_g": 16.2,
+  "volume_mm3": 14945,
+  "massa_g": 16.1,
   "partes": 1
  }
 }

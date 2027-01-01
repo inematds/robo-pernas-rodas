@@ -28,9 +28,9 @@ Mesa de 220 × 220 mm. As peças já estão deitadas do lado certo nos arquivos.
 |---|---|---|---|
 | 1 | [`01-cupom`](mesas/01-cupom.3mf) **imprima antes de tudo** | PETG | 16 g |
 | 2 | [`02-chassi`](mesas/02-chassi.3mf) (chassi e poste da esfera) | PETG | 194 g |
-| 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 coxas, 2 fêmures) | PETG | 164 g |
+| 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 coxas, 2 fêmures) | PETG | 162 g |
 | 4 | [`04-canelas`](mesas/04-canelas.3mf) (2 canelas e 2 tampas) | PETG | 124 g |
-| 5 | [`05-pernas-de-tras-e-rodas`](mesas/05-pernas-de-tras-e-rodas.3mf) | PETG | 182 g |
+| 5 | [`05-pernas-de-tras-e-rodas`](mesas/05-pernas-de-tras-e-rodas.3mf) | PETG | 177 g |
 | 6 | [`06-prateleira`](mesas/06-prateleira.3mf) | PETG | 21 g |
 | 7 | [`07-capa`](mesas/07-capa.3mf) (de cabeça para baixo) | PETG | 66 g |
 | 8 | [`08-borracha-TPU`](mesas/08-borracha-TPU.3mf) (2 pneus, 2 ponteiras) | TPU 95A | 39 g |
@@ -64,8 +64,8 @@ Não encaixou? Meça, mude o número em [`cad/parametros.py`](../cad/parametros.
 |---|---|---|
 | Corpo do servo, aba e furos da aba | 40 × 20 × 40,4 · aba a 27,7 e com 54,5 · furos 49,5 × 10 mm | desenho do fabricante ([DSSERVO DS3235](https://hajim.rochester.edu/me/sites/kelley/me240/DS3235-270_datasheet.pdf)) |
 | Distância do eixo à ponta do servo | 10 mm | **não cotada** na ficha; padrão do formato |
-| Face de fora do disco, a partir do fundo do servo | 47 mm | **não conferida**: depende do seu disco |
-| Disco de alumínio 25T | 21 mm, 4 furos M3 num círculo de 14 mm | **não conferida** |
+| Face de fora do disco, a partir do fundo do servo | 45,5 mm | **estimada** (caixa de 40,4 + folga + disco de 4,5). Meça a sua; diferença de até 0,5 mm se acerta com arruela |
+| Disco de alumínio 25T | 20 mm, 4 furos M3 num círculo de 14 mm, 4,5 mm de altura | [ficha da Handsontec](https://www.handsontec.com/dataspecs/accessory/25T%20Servo%20Disc.pdf); há discos diferentes |
 | Motor | 25 mm, 66,5 mm de comprimento, furos M3 a 17 mm, eixo D de 4 mm | desenho da [Pololu 25D](https://www.pololu.com/file/0J1829/pololu-25d-metal-gearmotors-rev-2-0.pdf), 47:1 com encoder |
 
 ## Parafusos e peças pequenas
@@ -151,8 +151,8 @@ Saída completa em [`verificacao-saida.txt`](verificacao-saida.txt). Para repeti
 | Peça batendo em peça, com servos, motores, bateria e placas no lugar | nenhuma, em 154 posições |
 | Folga entre partes móveis nas posições de trabalho | 1,0 mm ou mais |
 | O teste enxerga defeito? | sim: com o joelho a 150° ele acusa o choque |
-| Equilíbrio com uma ponta no ar | o centro de massa fica 14 mm dentro do triângulo de apoio |
-| Equilíbrio no modo RODA | 16,7 mm dentro |
+| Equilíbrio com uma ponta no ar | o centro de massa fica 13 mm dentro do triângulo de apoio |
+| Equilíbrio no modo RODA | 16,3 mm dentro |
 | Cinemática (a conta que leva a ponta ao lugar) | ida e volta com erro menor que 0,000001 mm |
 
 ### Esforço em cada junta
@@ -167,7 +167,7 @@ Calculado com uma ponta no ar e a outra segurando a frente, no pior momento do p
 
 Na altura mais baixa testada, a coxa chega a 6,4 kgf·cm (20%). A conta é parada, sem o tranco do passo. Por isso o limite do projeto é 25%.
 
-**Servo mais fraco serve?** Um de 20 kgf·cm ficaria em 32%. Anda, mas esquenta mais. Um de 10 kgf·cm passaria de 60% e não é recomendado.
+**Servo mais fraco serve?** Um de 20 kgf·cm ficaria em 32%: a conta fecha, mas ele esquenta mais. Um de 10 kgf·cm passaria de 60% e não é recomendado. **Atenção ao DS3218, o de 20 kgf·cm mais comum:** a aba dele fica a 24,5 mm do fundo, e não a 27,7 ([ficha](https://m.media-amazon.com/images/I/81p5zAoqJ0L.pdf)). Para usá-lo, mude `SV_ABA_Z`, `SV_TOPO` e `HORN_Z` em `cad/parametros.py`, gere tudo e rode o verificador.
 
 ## Mudar o desenho
 

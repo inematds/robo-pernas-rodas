@@ -119,6 +119,6 @@ bash firmware/teste/rodar.sh                 # 20 testes da lógica, no PC
 .venv/bin/python cad/conferir_firmware.py    # passa a trajetória do programa pelo desenho 3D
 ```
 
-A segunda linha é a mais útil: ela pega cada posição que o programa manda e confere no desenho se alguma peça bate, se o robô fica em pé e se as pontas estão mesmo no chão. Passou nas 6 etapas. A menor folga de equilíbrio foi de 13 mm.
+A segunda linha é a mais útil: ela pega cada posição que o programa manda e confere no desenho se alguma peça bate, se o robô fica em pé e se as pontas estão mesmo no chão. Passou nas 6 etapas. A menor folga de equilíbrio foi de 12 mm.
 
 O que isso **não** prova: aderência do piso, folga das engrenagens, tranco, aquecimento e flexão do plástico.

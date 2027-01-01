@@ -3,7 +3,7 @@
   "servos_A_em_6V": 0.99,
   "motores_A": 0,
   "bateria_A": 0.79,
-  "potencia_W": 8.7,
+  "potencia_W": 8.8,
   "autonomia_min": 134
  },
  "modo PASSO": {
@@ -23,7 +23,7 @@
  "esforço (2 servos travados, 2 motores travados)": {
   "servos_A_em_6V": 6.24,
   "motores_A": 1.8,
-  "bateria_A": 5.92,
+  "bateria_A": 5.93,
   "potencia_W": 65.8,
   "autonomia_min": 18
  },

@@ -45,7 +45,7 @@
     32.7
    ],
    "partes": 1,
-   "apoio_mm2": 1940,
+   "apoio_mm2": 1938,
    "balanco_mm2": 130
   },
   "coxa-dir": {
@@ -57,7 +57,7 @@
     32.7
    ],
    "partes": 1,
-   "apoio_mm2": 1940,
+   "apoio_mm2": 1938,
    "balanco_mm2": 130
   },
   "femur": {
@@ -65,11 +65,11 @@
    "cabe": true,
    "dim": [
     90.0,
-    62.5,
+    61.0,
     30.0
    ],
    "partes": 1,
-   "apoio_mm2": 1233,
+   "apoio_mm2": 1218,
    "balanco_mm2": 439
   },
   "canela-esq": {
@@ -137,11 +137,11 @@
    "cabe": true,
    "dim": [
     115.0,
-    62.5,
+    61.0,
     32.0
    ],
    "partes": 1,
-   "apoio_mm2": 1732,
+   "apoio_mm2": 1655,
    "balanco_mm2": 376
   },
   "roda": {
@@ -189,7 +189,7 @@
     17.0
    ],
    "partes": 1,
-   "apoio_mm2": 2408,
+   "apoio_mm2": 2301,
    "balanco_mm2": 0
   }
  },
@@ -203,49 +203,49 @@
   {
    "altura_quadril": 112,
    "passo": 40.0,
-   "margem_mm": 11.5,
-   "menor_apoio": 0.077,
-   "massa_g": 1904,
+   "margem_mm": 10.7,
+   "menor_apoio": 0.073,
+   "massa_g": 1897,
    "cm": [
-    81.1,
+    81.4,
     -0.7,
-    -5.9
+    -5.8
    ],
    "torque_kgfcm": {
-    "coxa": 6.43,
+    "coxa": 6.42,
     "joelho": 2.7,
-    "quadril": 3.2
+    "quadril": 3.22
    }
   },
   {
    "altura_quadril": 120,
    "passo": 40.0,
-   "margem_mm": 14.1,
-   "menor_apoio": 0.096,
-   "massa_g": 1904,
+   "margem_mm": 13.4,
+   "menor_apoio": 0.092,
+   "massa_g": 1897,
    "cm": [
-    84.5,
+    84.7,
     -0.8,
     -8.7
    ],
    "torque_kgfcm": {
     "coxa": 6.04,
     "joelho": 2.59,
-    "quadril": 2.05
+    "quadril": 2.06
    }
   }
  ],
  "servo_stall_kgfcm_6V": 32.0,
  "roda": {
-  "margem_mm": 16.7,
+  "margem_mm": 16.3,
   "cm": [
-   70.8,
+   71.0,
    -0.1,
    13.4
   ],
   "carga_esfera_pct": 79,
   "ponta_acima_do_chao": 45.8
  },
- "massa_total_g": 1904,
+ "massa_total_g": 1897,
  "tudo_passou": true
 }

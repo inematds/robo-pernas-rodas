@@ -12,8 +12,8 @@ SV_ABA_Z, SV_ABA_E, SV_ABA_C = 27.7, 2.5, 54.5   # altura da aba (ficha), espess
 SV_FUROS = (49.5, 10.0)             # entre furos da aba (ficha)
 SV_TOPO = 40.4                      # altura da caixa (ficha)
 SV_MASSA = 60.0
-HORN_Z = 47.0                       # face de fora do disco de alumínio 25T. NÃO CONFERIDO: medir o seu
-HORN_R, HORN_PCD, HORN_E = 10.5, 14.0, 6.0       # disco, círculo dos 4 furos M3, espessura. NÃO CONFERIDO
+HORN_Z = 45.5                       # face de fora do disco: topo da caixa (40,4) + 0,6 + disco (4,5). Estimada: medir o seu
+HORN_R, HORN_PCD, HORN_E = 10.0, 14.0, 4.5       # raio, círculo dos 4 furos M3, altura (ficha Handsontec 25T Servo Disc)
 
 FOLGA = 0.3                         # folga por lado do servo no berço
 PAR = 3.0                           # parede do berço

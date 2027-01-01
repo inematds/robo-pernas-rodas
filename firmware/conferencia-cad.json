@@ -2,37 +2,37 @@
  "PASSO": {
   "quadros": 331,
   "choques": 0,
-  "margem_mm": 13.3,
+  "margem_mm": 12.4,
   "erro_apoio_mm": 0.0
  },
  "DESCENDO": {
   "quadros": 42,
   "choques": 0,
-  "margem_mm": 80.2,
+  "margem_mm": 79.4,
   "erro_apoio_mm": 0.0
  },
  "RECOLHENDO": {
   "quadros": 15,
   "choques": 0,
-  "margem_mm": 15.5,
+  "margem_mm": 15.2,
   "erro_apoio_mm": 0.0
  },
  "RODA": {
   "quadros": 68,
   "choques": 0,
-  "margem_mm": 16.7,
+  "margem_mm": 16.3,
   "erro_apoio_mm": 0.0
  },
  "ABRINDO": {
   "quadros": 15,
   "choques": 0,
-  "margem_mm": 15.5,
+  "margem_mm": 15.2,
   "erro_apoio_mm": 0.0
  },
  "SUBINDO": {
   "quadros": 21,
   "choques": 0,
-  "margem_mm": 80.2,
+  "margem_mm": 79.4,
   "erro_apoio_mm": 0.0
  },
  "tudo_passou": true

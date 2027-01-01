@@ -4,3 +4,5 @@ __pycache__/
 longrun/
 firmware/build/
 *.blend1
+mecanica/imagens/blender/
+*.codex.log
