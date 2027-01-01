@@ -37,7 +37,7 @@ El proyecto, los archivos y el programa son gratis, sin cobro por uso. Tú pagas
 
 El robot no usa IA ni servicios de internet.
 
-## Qué viene en el kit
+## Qué incluye el kit
 
 Este kit te sirve para construir un robot que camina y rueda, sabiendo de antemano qué comprar, qué imprimir y adónde va cada cable. Para eso, recibes:
 

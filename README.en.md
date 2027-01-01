@@ -37,7 +37,7 @@ The design, the files and the program are free, with no usage fees. You pay for 
 
 The robot does not use AI or any internet service.
 
-## What comes in the kit
+## What's in the kit
 
 This kit is for building a robot that walks and rolls, knowing beforehand what to buy, what to print and where each wire goes. For that, you get:
 
