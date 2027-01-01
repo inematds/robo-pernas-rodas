@@ -2,7 +2,7 @@
  "PASSO": {
   "quadros": 331,
   "choques": 0,
-  "margem_mm": 12.4,
+  "margem_mm": 12.3,
   "erro_apoio_mm": 0.0
  },
  "DESCENDO": {
@@ -14,7 +14,7 @@
  "RECOLHENDO": {
   "quadros": 15,
   "choques": 0,
-  "margem_mm": 15.2,
+  "margem_mm": 15.1,
   "erro_apoio_mm": 0.0
  },
  "RODA": {
@@ -26,7 +26,7 @@
  "ABRINDO": {
   "quadros": 15,
   "choques": 0,
-  "margem_mm": 15.2,
+  "margem_mm": 15.1,
   "erro_apoio_mm": 0.0
  },
  "SUBINDO": {

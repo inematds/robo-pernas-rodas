@@ -2,6 +2,8 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2027-01-01 | "Sem suporte" era falso: a parede de trás da capa nascia no ar (ponte de 115 mm) e um canto dos berços traseiros ficava em balanço | parede até o teto, canto retirado, e o verificador passa a medir o vão de todas as peças, camada a camada | prompt |
+| 2027-01-01 | O conserto acima comeu metade da parede que segura o pino do quadril, e nenhum teste acusou | corte restrito e teste novo: parede inteira em volta dos 8 pinos | prompt |
 | 2027-01-01 | 2ª conferência reprovou (7/10): `z` ligava o 2º motor entre 9,9 e 10,5 V, e `PORTA=<…>` dava erro ao colar | 10,5 V exigidos antes de cada motor, pulso de 0,68 s com teste, porta de exemplo válida | prompt |
 | 2027-01-01 | Conferência reprovou (7/10): o teste `z` não relia a bateria, e o aviso de roda presa valia menos do que dizia | pulso de teste que se interrompe (`PulsoTeste`), segunda regra de roda presa e texto com o limite real | prompt |
 | 2027-01-01 | Revisor reprovou (6/10): corte por bateria baixa não valia com o robô desarmado, e `c` e `z` moviam servo e motor | checagem da bateria antes de qualquer força, e corte antes da saída antecipada | prompt |

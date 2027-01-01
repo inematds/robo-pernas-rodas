@@ -10,7 +10,7 @@
    ],
    "partes": 1,
    "apoio_mm2": 15907,
-   "balanco_mm2": 823
+   "balanco_mm2": 348
   },
   "deck": {
    "fechada": true,
@@ -34,7 +34,7 @@
    ],
    "partes": 1,
    "apoio_mm2": 6710,
-   "balanco_mm2": 418
+   "balanco_mm2": 140
   },
   "coxa-esq": {
    "fechada": true,
@@ -193,6 +193,82 @@
    "balanco_mm2": 0
   }
  },
+ "vao_no_ar_mm": {
+  "chassi": [
+   23.3,
+   24.3
+  ],
+  "deck": [
+   0.0,
+   0.0
+  ],
+  "capa": [
+   11.3,
+   39.0
+  ],
+  "coxa-esq": [
+   2.0,
+   21.0
+  ],
+  "coxa-dir": [
+   2.0,
+   21.0
+  ],
+  "femur": [
+   21.3,
+   22.0
+  ],
+  "canela-esq": [
+   0.0,
+   0.0
+  ],
+  "canela-dir": [
+   0.0,
+   0.0
+  ],
+  "canela-tampa-esq": [
+   0.0,
+   0.0
+  ],
+  "canela-tampa-dir": [
+   0.0,
+   0.0
+  ],
+  "ponteira": [
+   5.6,
+   4.9
+  ],
+  "perna-roda": [
+   21.3,
+   23.0
+  ],
+  "roda": [
+   0.0,
+   0.0
+  ],
+  "pneu": [
+   0.0,
+   0.0
+  ],
+  "rodizio": [
+   1.8,
+   12.0
+  ],
+  "cupom": [
+   0.0,
+   0.0
+  ]
+ },
+ "parede_do_pino": {
+  "chassi-0": 1.0,
+  "chassi-1": 1.0,
+  "chassi-2": 1.0,
+  "chassi-3": 1.0,
+  "coxa-esq-4": 1.0,
+  "coxa-dir-5": 1.0,
+  "canela-esq-6": 1.0,
+  "canela-dir-7": 1.0
+ },
  "poses": 154,
  "interferencias": {},
  "folga_minima": [
@@ -204,15 +280,15 @@
    "altura_quadril": 112,
    "passo": 40.0,
    "margem_mm": 10.7,
-   "menor_apoio": 0.073,
+   "menor_apoio": 0.072,
    "massa_g": 1897,
    "cm": [
-    81.4,
+    81.5,
     -0.7,
-    -5.8
+    -5.7
    ],
    "torque_kgfcm": {
-    "coxa": 6.42,
+    "coxa": 6.43,
     "joelho": 2.7,
     "quadril": 3.22
    }
@@ -220,13 +296,13 @@
   {
    "altura_quadril": 120,
    "passo": 40.0,
-   "margem_mm": 13.4,
+   "margem_mm": 13.3,
    "menor_apoio": 0.092,
    "massa_g": 1897,
    "cm": [
-    84.7,
+    84.9,
     -0.8,
-    -8.7
+    -8.6
    ],
    "torque_kgfcm": {
     "coxa": 6.04,
@@ -239,9 +315,9 @@
  "roda": {
   "margem_mm": 16.3,
   "cm": [
-   71.0,
+   71.2,
    -0.1,
-   13.4
+   13.5
   ],
   "carga_esfera_pct": 79,
   "ponta_acima_do_chao": 45.8

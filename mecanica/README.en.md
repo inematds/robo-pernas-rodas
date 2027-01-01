@@ -27,12 +27,12 @@ There is **one module that repeats across all 8 joints**. Once you learn to asse
 | Plate | File | Material | Estimated weight |
 |---|---|---|---|
 | 1 | [`01-cupom`](mesas/01-cupom.3mf) **print this before anything else** | PETG | 16 g |
-| 2 | [`02-chassi`](mesas/02-chassi.3mf) (chassis and ball post) | PETG | 194 g |
+| 2 | [`02-chassi`](mesas/02-chassi.3mf) (chassis and ball post) | PETG | 188 g |
 | 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 thigh brackets, 2 femurs) | PETG | 162 g |
 | 4 | [`04-canelas`](mesas/04-canelas.3mf) (2 shins and 2 lids) | PETG | 124 g |
 | 5 | [`05-pernas-de-tras-e-rodas`](mesas/05-pernas-de-tras-e-rodas.3mf) | PETG | 177 g |
 | 6 | [`06-prateleira`](mesas/06-prateleira.3mf) | PETG | 21 g |
-| 7 | [`07-capa`](mesas/07-capa.3mf) (upside down) | PETG | 66 g |
+| 7 | [`07-capa`](mesas/07-capa.3mf) (upside down) | PETG | 72 g |
 | 8 | [`08-borracha-TPU`](mesas/08-borracha-TPU.3mf) (2 tires, 2 foot tips) | TPU 95A | 39 g |
 
 The weight is based on part volume, without a slicer. Your slicer will show the correct value, as well as the print time.
@@ -45,7 +45,7 @@ The weight is based on part volume, without a slicer. Your slicer will show the 
 | Supports | no | no |
 | Brim | 5 mm on the chassis, cover and shins | no |
 
-There are short spans that the printer bridges in midair: the longest one, at the chassis cable passage, is 24 mm.
+There are short spans that the printer bridges in midair: the longest one, at the chassis cable passage, is 23 mm. The checker measures this on every part.
 
 ### What to check on the test coupon
 
@@ -72,13 +72,13 @@ Didn't fit? Measure, change the number in [`cad/parametros.py`](../cad/parametro
 
 | Part | Quantity | Where it goes |
 |---|---|---|
-| M3 × 10 socket head cap screw | 51 | 32 on the servo flanges, 8 on the bearings, 4 on the shelf, 3 on the cover, 4 on the shin lids |
+| M3 × 10 socket head cap screw | 49 | 30 on the servo flanges, 8 on the bearings, 4 on the shelf, 3 on the cover, 4 on the shin lids |
 | M3 × 8 screw | 32 | 4 per servo disc |
 | M3 × 12 screw | 3 | ball post, from the top of the chassis |
 | M3 × 6 screw | 4 | 2 on each motor |
 | M3 × 8 headless screw (Allen set screw) | 2 | locks the wheel onto the shaft |
 | Standard M3 nut | 10 | 8 on the bearings, 2 on the wheels |
-| M3 washer (0.5 mm) | 48 | 2 between each bearing and the cradle; 1 under each flange screw |
+| M3 washer (0.5 mm) | 46 | 2 between each bearing and the cradle; 1 under each flange screw |
 | 623ZZ bearing (3 × 10 × 4 mm) | 8 | 1 per joint |
 | 25T aluminum disc with 4 M3 holes | 8 | 1 per servo |
 | 16 mm steel ball | 1 | ball post |
@@ -95,7 +95,7 @@ Before you start: [phase 2](../eletronica/README.en.md) shows how to center the 
 ### The joint module (repeat 8 times)
 
 1. Put the M3 nut in the pocket at the bottom of the cradle. It ends up trapped under the servo, so it must not be forgotten.
-2. Pass the cable through the slot, lower the servo in, and fasten the flange with 4 M3 × 10 screws with washers.
+2. Pass the cable through the slot, lower the servo in, and fasten the flange with 4 M3 × 10 screws with washers. **The 2 rear servos take 3:** the top corner on the cable side is left open on purpose, so the part prints without supports.
 3. With the servo centered, fit the disc onto the shaft and secure it with the center screw, which comes with the servo.
 4. Put the bearing in the fork, **from the inside**.
 5. Fit the fork around the outside of the servo, with 2 washers between the bearing and the cradle.
@@ -154,6 +154,8 @@ Full output in [`verificacao-saida.txt`](verificacao-saida.txt). To repeat: `pyt
 | Watertight mesh | 16 of 16 files |
 | Fits in 220 mm | yes; the largest part is 171 mm |
 | Part colliding with part, with servos, motors, battery, and boards in place | none, in 154 positions |
+| Longest span printed in midair | 23 mm at most, on every part |
+| Wall around the 8 pins | complete |
 | Clearance between moving parts in working positions | 1.0 mm or more |
 | Does the test detect defects? | yes: with the knee at 150° it reports the collision |
 | Balance with one tip in the air | the center of mass is 13 mm inside the support triangle, at working height (hip 120 mm off the ground); with the hip at 112 mm, 11 mm |

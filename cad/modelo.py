@@ -207,6 +207,8 @@ def chassi():
     tira += [cx(38, 44, -8, 8, 0, 11), cx(88, 95, -12, 12, -4, 11)]                                                   # passagem de cabos
     # berços de trás sem teto: o servo apoia no chão e nas pontas, a aba prende; assim não há ponte de 40 mm para imprimir
     tira += [cx(-SV_CURTO - FOLGA, SV_LONGO + FOLGA, sy * 38 - 14, sy * 38 + 14, 0, 60) for sy in (-1, 1)]
+    # a ponta curta desses berços fica só com a metade de baixo: a de cima nasceria no ar (o servo prende com 3 parafusos)
+    tira += [cx(B_X0 - 1, -SV_CURTO - FOLGA, min(sy * Y0, sy * 60), max(sy * Y0, sy * 60), -2.2, 60) for sy in (-1, 1)]
     return soma(*sol) - soma(*tira)
 
 
@@ -248,7 +250,7 @@ def capa():
     c = solido(0) - solido(2.4) - cx(-60, 150, -90, 90, 0, zb)
     c = c - cx(-60, 21.9, -90, 90, 0, 30.5) - solido(2.4).translate([0, 0, -1.5])
     abas = [cx(83, 93 - 1.5, s * 59.4 - 1.2, s * 59.4 + 1.2, -2, zb + 4) for s in (-1, 1)]
-    c = c + soma(*abas) + (cx(22, 24.4, -60, 60, zb, 60) ^ solido(0) ^ cx(0, 50, -60, 60, 0, 33))
+    c = c + soma(*abas) + (cx(22, 24.4, -70, 70, zb, 62) ^ solido(0))      # vai até o teto: impressa de cabeça para baixo, nasce na mesa
     c = c + cx(22, 24.4, -9, 9, 0, zb + 1)
     f = [cil_y(3.4, s * 60 - 5, s * 60 + 5, 88, 4, 20) for s in (-1, 1)] + [cil_x(3.4, 20, 27, 0, 5, 20)]
     f += [cx(12 + 13 * i, 17 + 13 * i, -16, 16, 50, 70) for i in range(3)]                  # respiros do teto

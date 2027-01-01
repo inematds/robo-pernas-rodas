@@ -27,12 +27,12 @@ Cama de 220 × 220 mm. Las piezas ya vienen acostadas del lado correcto en los a
 | Cama | Archivo | Material | Peso estimado |
 |---|---|---|---|
 | 1 | [`01-cupom`](mesas/01-cupom.3mf) **imprímelo antes que todo** | PETG | 16 g |
-| 2 | [`02-chassi`](mesas/02-chassi.3mf) (chasis y poste de la esfera) | PETG | 194 g |
+| 2 | [`02-chassi`](mesas/02-chassi.3mf) (chasis y poste de la esfera) | PETG | 188 g |
 | 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 muslos, 2 fémures) | PETG | 162 g |
 | 4 | [`04-canelas`](mesas/04-canelas.3mf) (2 espinillas y 2 tapas) | PETG | 124 g |
 | 5 | [`05-pernas-de-tras-e-rodas`](mesas/05-pernas-de-tras-e-rodas.3mf) | PETG | 177 g |
 | 6 | [`06-prateleira`](mesas/06-prateleira.3mf) | PETG | 21 g |
-| 7 | [`07-capa`](mesas/07-capa.3mf) (boca abajo) | PETG | 66 g |
+| 7 | [`07-capa`](mesas/07-capa.3mf) (boca abajo) | PETG | 72 g |
 | 8 | [`08-borracha-TPU`](mesas/08-borracha-TPU.3mf) (2 neumáticos, 2 punteras) | TPU 95A | 39 g |
 
 El peso se calcula a partir del volumen de las piezas, sin laminador. El valor correcto, y el tiempo, aparecen en tu laminador.
@@ -45,7 +45,7 @@ El peso se calcula a partir del volumen de las piezas, sin laminador. El valor c
 | Soporte | no | no |
 | Borde de adherencia (*brim*) | 5 mm en el chasis, en la cubierta y en las espinillas | no |
 
-Hay tramos cortos que la impresora cruza en el aire: el mayor, en el paso de los cables del chasis, mide 24 mm.
+Hay tramos cortos que la impresora cruza en el aire: el mayor, en el paso de los cables del chasis, mide 23 mm. El verificador mide esto en todas las piezas.
 
 ### Qué verificar en el cupón
 
@@ -72,13 +72,13 @@ El cupón reproduce los encajes que dependen de la pieza que compraste:
 
 | Pieza | Cantidad | Dónde va |
 |---|---|---|
-| Tornillo M3 × 10 de cabeza cilíndrica | 51 | 32 en las pestañas de los servos, 8 en los rodamientos, 4 en la repisa, 3 en la cubierta, 4 en las tapas de las espinillas |
+| Tornillo M3 × 10 de cabeza cilíndrica | 49 | 30 en las pestañas de los servos, 8 en los rodamientos, 4 en la repisa, 3 en la cubierta, 4 en las tapas de las espinillas |
 | Tornillo M3 × 8 | 32 | 4 por disco de servo |
 | Tornillo M3 × 12 | 3 | poste de la esfera, por encima del chasis |
 | Tornillo M3 × 6 | 4 | 2 en cada motor |
 | Tornillo M3 × 8 sin cabeza (prisionero *Allen*) | 2 | fija la rueda al eje |
 | Tuerca M3 común | 10 | 8 en los rodamientos, 2 en las ruedas |
-| Arandela M3 (0,5 mm) | 48 | 2 entre cada rodamiento y la cuna; 1 debajo de cada tornillo de la pestaña |
+| Arandela M3 (0,5 mm) | 46 | 2 entre cada rodamiento y la cuna; 1 debajo de cada tornillo de la pestaña |
 | Rodamiento 623ZZ (3 × 10 × 4 mm) | 8 | 1 por articulación |
 | Disco de aluminio 25T con 4 agujeros M3 | 8 | 1 por servo |
 | Esfera de acero de 16 mm | 1 | poste de la esfera |
@@ -95,7 +95,7 @@ Antes: la [fase 2](../eletronica/README.es.md) muestra cómo poner los servos en
 ### El módulo de la junta (repítelo 8 veces)
 
 1. Pon la tuerca M3 en el alojamiento del fondo de la cuna. Queda atrapada debajo del servo, así que no se puede olvidar.
-2. Pasa el cable por la ranura, baja el servo y fija la aleta con 4 tornillos M3 × 10 con arandela.
+2. Pasa el cable por la ranura, baja el servo y fija la aleta con 4 tornillos M3 × 10 con arandela. **En los 2 servos de atrás son 3:** la esquina de arriba, del lado del cable, queda libre a propósito, para que la pieza salga sin soporte.
 3. Con el servo en el centro, encaja el disco en el eje y fíjalo con el tornillo central, que viene con el servo.
 4. Pon el rodamiento en la horquilla, **por el lado de adentro**.
 5. Encaja la horquilla por fuera del servo, con 2 arandelas entre el rodamiento y la cuna.
@@ -154,6 +154,8 @@ Salida completa en [`verificacao-saida.txt`](verificacao-saida.txt). Para repeti
 | Malla cerrada | 16 de 16 archivos |
 | Cabe en 220 mm | sí; la pieza más grande mide 171 mm |
 | Pieza chocando con pieza, con servos, motores, batería y placas en su lugar | ninguna, en 154 posiciones |
+| Tramo impreso en el aire | 23 mm como máximo, en todas las piezas |
+| Pared alrededor de los 8 pernos | completa |
 | Holgura entre partes móviles en las posiciones de trabajo | 1,0 mm o más |
 | ¿La prueba detecta defectos? | sí: con la rodilla a 150° señala el choque |
 | Equilibrio con una punta en el aire | el centro de masa queda 13 mm dentro del triángulo de apoyo, a la altura de trabajo (cadera a 120 mm del suelo); con la cadera a 112 mm, 11 mm |

@@ -27,12 +27,12 @@ Mesa de 220 × 220 mm. As peças já estão deitadas do lado certo nos arquivos.
 | Mesa | Arquivo | Material | Peso estimado |
 |---|---|---|---|
 | 1 | [`01-cupom`](mesas/01-cupom.3mf) **imprima antes de tudo** | PETG | 16 g |
-| 2 | [`02-chassi`](mesas/02-chassi.3mf) (chassi e poste da esfera) | PETG | 194 g |
+| 2 | [`02-chassi`](mesas/02-chassi.3mf) (chassi e poste da esfera) | PETG | 188 g |
 | 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 coxas, 2 fêmures) | PETG | 162 g |
 | 4 | [`04-canelas`](mesas/04-canelas.3mf) (2 canelas e 2 tampas) | PETG | 124 g |
 | 5 | [`05-pernas-de-tras-e-rodas`](mesas/05-pernas-de-tras-e-rodas.3mf) | PETG | 177 g |
 | 6 | [`06-prateleira`](mesas/06-prateleira.3mf) | PETG | 21 g |
-| 7 | [`07-capa`](mesas/07-capa.3mf) (de cabeça para baixo) | PETG | 66 g |
+| 7 | [`07-capa`](mesas/07-capa.3mf) (de cabeça para baixo) | PETG | 72 g |
 | 8 | [`08-borracha-TPU`](mesas/08-borracha-TPU.3mf) (2 pneus, 2 ponteiras) | TPU 95A | 39 g |
 
 O peso vem do volume das peças, sem fatiador. O valor certo, e o tempo, aparecem no seu fatiador.
@@ -45,7 +45,7 @@ O peso vem do volume das peças, sem fatiador. O valor certo, e o tempo, aparece
 | Suporte | não | não |
 | Aba de aderência (*brim*) | 5 mm no chassi, na capa e nas canelas | não |
 
-Há vãos curtos que a impressora atravessa no ar: o maior, na passagem dos cabos do chassi, tem 24 mm.
+Há vãos curtos que a impressora atravessa no ar: o maior, na passagem dos cabos do chassi, tem 23 mm. O verificador mede isso em todas as peças.
 
 ### O que conferir no cupom
 
@@ -72,13 +72,13 @@ Não encaixou? Meça, mude o número em [`cad/parametros.py`](../cad/parametros.
 
 | Peça | Quantidade | Onde vai |
 |---|---|---|
-| Parafuso M3 × 10 cabeça cilíndrica | 51 | 32 nas abas dos servos, 8 nos rolamentos, 4 na prateleira, 3 na capa, 4 nas tampas das canelas |
+| Parafuso M3 × 10 cabeça cilíndrica | 49 | 30 nas abas dos servos, 8 nos rolamentos, 4 na prateleira, 3 na capa, 4 nas tampas das canelas |
 | Parafuso M3 × 8 | 32 | 4 por disco de servo |
 | Parafuso M3 × 12 | 3 | poste da esfera, por cima do chassi |
 | Parafuso M3 × 6 | 4 | 2 em cada motor |
 | Parafuso M3 × 8 sem cabeça (*Allen* de trava) | 2 | trava a roda no eixo |
 | Porca M3 comum | 10 | 8 nos rolamentos, 2 nas rodas |
-| Arruela M3 (0,5 mm) | 48 | 2 entre cada rolamento e o berço; 1 sob cada parafuso da aba |
+| Arruela M3 (0,5 mm) | 46 | 2 entre cada rolamento e o berço; 1 sob cada parafuso da aba |
 | Rolamento 623ZZ (3 × 10 × 4 mm) | 8 | 1 por junta |
 | Disco de alumínio 25T com 4 furos M3 | 8 | 1 por servo |
 | Esfera de aço de 16 mm | 1 | poste da esfera |
@@ -95,7 +95,7 @@ Antes: a [fase 2](../eletronica/README.md) mostra como pôr os servos no centro 
 ### O módulo da junta (repita 8 vezes)
 
 1. Ponha a porca M3 no bolso do fundo do berço. Ela fica presa debaixo do servo, então não pode ser esquecida.
-2. Passe o cabo pelo rasgo, desça o servo e prenda a aba com 4 parafusos M3 × 10 com arruela.
+2. Passe o cabo pelo rasgo, desça o servo e prenda a aba com 4 parafusos M3 × 10 com arruela. **Nos 2 servos de trás são 3:** o canto de cima, do lado do cabo, fica livre de propósito, para a peça sair sem suporte.
 3. Com o servo no centro, encaixe o disco no eixo e prenda com o parafuso do centro, que vem com o servo.
 4. Ponha o rolamento no garfo, **pelo lado de dentro**.
 5. Encaixe o garfo por fora do servo, com 2 arruelas entre o rolamento e o berço.
@@ -154,6 +154,8 @@ Saída completa em [`verificacao-saida.txt`](verificacao-saida.txt). Para repeti
 | Malha fechada | 16 de 16 arquivos |
 | Cabe em 220 mm | sim; a maior peça tem 171 mm |
 | Peça batendo em peça, com servos, motores, bateria e placas no lugar | nenhuma, em 154 posições |
+| Trecho impresso no ar | 23 mm no máximo, em todas as peças |
+| Parede em volta dos 8 pinos | inteira |
 | Folga entre partes móveis nas posições de trabalho | 1,0 mm ou mais |
 | O teste enxerga defeito? | sim: com o joelho a 150° ele acusa o choque |
 | Equilíbrio com uma ponta no ar | o centro de massa fica 13 mm dentro do triângulo de apoio, na altura de trabalho (quadril a 120 mm do chão); com o quadril a 112 mm, 11 mm |

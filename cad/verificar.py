@@ -82,6 +82,61 @@ def malhas():
     return r
 
 
+def vao(nome):
+    """Maior trecho impresso no ar. Para cada face plana virada para baixo: procura a direção em que a impressora atravessa
+    de apoio a apoio com o menor vão. Beirada de até 1,5 mm não conta. Sem apoio dos dois lados = 999."""
+    from shapely import affinity
+    from shapely.geometry import LineString, Polygon, Point
+    from shapely.ops import unary_union
+    t = trimesh.load(f"{RAIZ}/mecanica/stl/{nome}.stl")
+    k = np.where((t.face_normals[:, 2] < -0.985) & (t.triangles_center[:, 2] > 0.25))[0]
+    pior = (0.0, 0.0)
+    zs = np.round(t.triangles_center[k, 2], 1)
+    def camada(z):
+        c = t.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+        if c is None:
+            return None
+        c2, _ = c.to_2D(to_2D=np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -z], [0, 0, 0, 1.0]]))
+        return unary_union(c2.polygons_full)
+
+    for z in np.unique(zs):                       # compara a camada de cima com a de baixo, como faz o fatiador
+        cima, baixo = camada(z + 0.12), camada(z - 0.12)
+        if cima is None:
+            continue
+        apoio = None if baixo is None else baixo.buffer(0.35)
+        for g in [cima]:
+            livre = g if apoio is None else g.difference(apoio)
+            for h in getattr(livre, "geoms", [livre]):
+                if h.is_empty or h.buffer(-0.75).is_empty:
+                    continue
+                melhor = 999.0
+                for a in range(0, 180, 15):
+                    r = affinity.rotate(h, -a, origin=(0, 0))
+                    s = None if apoio is None else affinity.rotate(apoio, -a, origin=(0, 0))
+                    x0, y0, x1, y1 = r.bounds
+                    m = 0.0
+                    for y in np.arange(y0 + 0.4, y1 - 0.2, 0.8):
+                        c = r.intersection(LineString([(x0 - 1, y), (x1 + 1, y)]))
+                        for q in getattr(c, "geoms", [c]):
+                            if q.is_empty or q.length < 1.5:
+                                continue
+                            e = [Point(q.coords[0]), Point(q.coords[-1])]
+                            m = max(m, q.length if s is not None and all(s.distance(v) < 0.1 for v in e) else 999.0)
+                    melhor = min(melhor, m)
+                pior = max(pior, (round(melhor, 1), float(z)))
+    return nome, pior
+
+
+def pinos():
+    """Material em volta do pino de cada junta: um anel de 9 a 14 mm de diâmetro no fundo do berço tem de estar inteiro."""
+    S, r = solidos(), {}
+    anel = cil(14, -FUNDO + 0.2, -2.8, n=48) - cil(9, -9, 1, n=48)
+    for n, A in (("chassi", mo.quadril_servo()), ("chassi", ESP_Y @ mo.quadril_servo()), ("chassi", mo.giro_servo()), ("chassi", ESP_Y @ mo.giro_servo()),
+                 ("coxa-esq", mo.coxa_servo()), ("coxa-dir", ESP_Y @ mo.coxa_servo()), ("canela-esq", np.eye(4)), ("canela-dir", ESP_Y)):
+        r[f"{n}-{len(r)}"] = round((leva(anel, A) ^ S[n]).volume() / anel.volume(), 3)
+    return r
+
+
 def massas(q):
     """Lista (massa g, centro no corpo, grupo). STL das peças com a fração sólida estimada; 60 g de fios e parafusos no corpo."""
     S = solidos()
@@ -193,6 +248,13 @@ def main():
     teste("3 peça única", all(v["partes"] == 1 for v in m.values()), str({n: v["partes"] for n, v in m.items() if v["partes"] > 1}))
     teste("4 apoio na mesa", all(v["apoio_mm2"] >= 60 for v in m.values()), "menor: %s" % min((v["apoio_mm2"], n) for n, v in m.items()).__str__())
     print("       balanço > 46° (mm²):", {n: v["balanco_mm2"] for n, v in m.items()})
+    with ProcessPoolExecutor(8) as ex:
+        R["vao_no_ar_mm"] = vs = dict(ex.map(vao, mo.PECAS))
+    w = max(vs.items(), key=lambda x: x[1][0])
+    teste("4b imprime sem suporte (vão no ar de até 25 mm)", w[1][0] <= 25, f"maior: {w[0]}, {w[1][0]} mm a {w[1][1]} mm da mesa")
+    print("       vão (mm, altura):", vs)
+    R["parede_do_pino"] = pi = pinos()
+    teste("4c parede inteira em volta dos 8 pinos", min(pi.values()) > 0.99, f"menor fração cheia: {min(pi.values())}")
     P = poses()
     with ProcessPoolExecutor(8) as ex:
         res = list(ex.map(_pose, P, chunksize=4))

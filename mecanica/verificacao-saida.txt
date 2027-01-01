@@ -2,12 +2,15 @@ PASSOU 1 malha fechada — 16 STL
 PASSOU 2 cabe na mesa 220 — maior: [171.0, 116.6, 32.7]
 PASSOU 3 peça única — {}
 PASSOU 4 apoio na mesa — menor: (174, 'ponteira')
-       balanço > 46° (mm²): {'chassi': 823, 'deck': 0, 'capa': 418, 'coxa-esq': 130, 'coxa-dir': 130, 'femur': 439, 'canela-esq': 0, 'canela-dir': 0, 'canela-tampa-esq': 0, 'canela-tampa-dir': 0, 'ponteira': 87, 'perna-roda': 376, 'roda': 33, 'pneu': 0, 'rodizio': 16, 'cupom': 0}
+       balanço > 46° (mm²): {'chassi': 348, 'deck': 0, 'capa': 140, 'coxa-esq': 130, 'coxa-dir': 130, 'femur': 439, 'canela-esq': 0, 'canela-dir': 0, 'canela-tampa-esq': 0, 'canela-tampa-dir': 0, 'ponteira': 87, 'perna-roda': 376, 'roda': 33, 'pneu': 0, 'rodizio': 16, 'cupom': 0}
+PASSOU 4b imprime sem suporte (vão no ar de até 25 mm) — maior: chassi, 23.3 mm a 24.3 mm da mesa
+       vão (mm, altura): {'chassi': (23.3, 24.3), 'deck': (0.0, 0.0), 'capa': (11.3, 39.0), 'coxa-esq': (2.0, 21.0), 'coxa-dir': (2.0, 21.0), 'femur': (21.3, 22.0), 'canela-esq': (0.0, 0.0), 'canela-dir': (0.0, 0.0), 'canela-tampa-esq': (0.0, 0.0), 'canela-tampa-dir': (0.0, 0.0), 'ponteira': (5.6, 4.9), 'perna-roda': (21.3, 23.0), 'roda': (0.0, 0.0), 'pneu': (0.0, 0.0), 'rodizio': (1.8, 12.0), 'cupom': (0.0, 0.0)}
+PASSOU 4c parede inteira em volta dos 8 pinos — menor fração cheia: 1.0
 PASSOU 5 sem interferência no curso — 154 poses, 0 com choque
 PASSOU 5b folga entre partes móveis nas poses de trabalho — menor 1.0 mm: femur × canela-dir em em pé
 PASSOU 6 controle negativo — joelho a 150° tem de bater fêmur × canela: [('femur@femure', 'canela-esq@canelae', 2257.2)]
-PASSOU 7 equilíbrio com uma ponta no ar — [(112, 10.7), (120, 13.4)]
-PASSOU 8 torque ≤ 25% do travamento (32 kgf·cm a 6 V) — pior junta 6.42 kgf·cm; em {'coxa': 6.04, 'joelho': 2.59, 'quadril': 2.06}
-PASSOU 9 modo roda estável e pontas no ar — {'margem_mm': 16.3, 'cm': [71.0, -0.1, 13.4], 'carga_esfera_pct': 79, 'ponta_acima_do_chao': 45.8}
+PASSOU 7 equilíbrio com uma ponta no ar — [(112, 10.7), (120, 13.3)]
+PASSOU 8 torque ≤ 25% do travamento (32 kgf·cm a 6 V) — pior junta 6.43 kgf·cm; em {'coxa': 6.04, 'joelho': 2.59, 'quadril': 2.06}
+PASSOU 9 modo roda estável e pontas no ar — {'margem_mm': 16.3, 'cm': [71.2, -0.1, 13.5], 'carga_esfera_pct': 79, 'ponta_acima_do_chao': 45.8}
 PASSOU 10 cinemática inversa = direta — erro 5.7e-14 mm
-TUDO PASSOU · massa 1897 g · 6 s
+TUDO PASSOU · massa 1897 g · 5 s
