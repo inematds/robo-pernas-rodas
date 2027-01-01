@@ -79,19 +79,19 @@ Why a 10 A converter: the worst expected use calls for 6.2 A. With 10 A there is
 From the terminal (Linux or Mac), on a clean computer:
 
 ```bash
-# 1. a ferramenta
+# 1. the tool
 mkdir -p ~/.local/bin
 curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=~/.local/bin sh
 export PATH="$HOME/.local/bin:$PATH"
-# 2. o suporte ao ESP32 (baixa centenas de MB)
+# 2. ESP32 support (downloads hundreds of MB)
 URL=https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli core update-index --additional-urls $URL
-arduino-cli core install esp32:esp32@3.3.12 --additional-urls $URL   # a versão testada
-# 3. a senha: troque WIFI_SENHA em firmware/robo_pernas_rodas/config.h
+arduino-cli core install esp32:esp32@3.3.12 --additional-urls $URL   # the tested version
+# 3. the password: change WIFI_SENHA in firmware/robo_pernas_rodas/config.h
 arduino-cli compile --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
-# 4. a porta: ligue o cabo USB e veja o nome (ttyUSB0, ttyACM0, cu.usbserial…)
+# 4. the port: plug in the USB cable and check the name (ttyUSB0, ttyACM0, cu.usbserial…)
 arduino-cli board list
-PORTA=<a porta que apareceu na lista>      # por exemplo /dev/ttyACM0
+PORTA=/dev/ttyACM0   # replace with what showed up in the list
 arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 arduino-cli monitor -p $PORTA -c baudrate=115200
 ```
@@ -136,8 +136,8 @@ On your phone: join the `robo-pernas-rodas` network and open `http://192.168.4.1
 ## Tested without hardware
 
 ```bash
-bash firmware/teste/rodar.sh                 # 24 testes da lógica, no PC
-.venv/bin/python cad/conferir_firmware.py    # passa a trajetória do programa pelo desenho 3D
+bash firmware/teste/rodar.sh                 # 26 logic tests, on the PC
+.venv/bin/python cad/conferir_firmware.py    # runs the program's trajectory through the 3D drawing
 ```
 
 The second line is the most useful one: it takes every position the program sends and checks in the 3D design whether any part collides, whether the robot stays upright and whether the tips really are on the ground. It passed all 6 stages. The smallest balance margin was 12 mm.

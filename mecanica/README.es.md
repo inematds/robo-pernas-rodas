@@ -16,7 +16,7 @@ Hay **un módulo que se repite en las 8 articulaciones**. Si aprendes a armar un
 | Articulación | Cuántas | Qué hace | Recorrido |
 |---|---|---|---|
 | Giro | 2 | gira la pierna delantera hacia afuera | 5° a 60° |
-| Coxa | 2 | sube y baja la pierna | −20° a 75° |
+| Muslo | 2 | sube y baja la pierna | −20° a 75° |
 | Rodilla | 2 | dobla la espinilla | 20° a 118° |
 | Cadera | 2 | sube y baja la pierna de la rueda | 5° a 75° |
 
@@ -28,7 +28,7 @@ Cama de 220 × 220 mm. Las piezas ya vienen acostadas del lado correcto en los a
 |---|---|---|---|
 | 1 | [`01-cupom`](mesas/01-cupom.3mf) **imprímelo antes que todo** | PETG | 16 g |
 | 2 | [`02-chassi`](mesas/02-chassi.3mf) (chasis y poste de la esfera) | PETG | 194 g |
-| 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 coxas, 2 fémures) | PETG | 162 g |
+| 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 muslos, 2 fémures) | PETG | 162 g |
 | 4 | [`04-canelas`](mesas/04-canelas.3mf) (2 espinillas y 2 tapas) | PETG | 124 g |
 | 5 | [`05-pernas-de-tras-e-rodas`](mesas/05-pernas-de-tras-e-rodas.3mf) | PETG | 177 g |
 | 6 | [`06-prateleira`](mesas/06-prateleira.3mf) | PETG | 21 g |
@@ -41,7 +41,7 @@ El peso se calcula a partir del volumen de las piezas, sin laminador. El valor c
 |---|---|---|
 | Boquilla y capa | 0,4 mm · 0,2 mm | 0,4 mm · 0,2 mm |
 | Paredes | 4 (1,6 mm) | 3 |
-| Relleno | 30% giroide; **100%** en los dos fémures, en las coxas y en las piernas de la rueda | 20% |
+| Relleno | 30% giroide; **100%** en los dos fémures, en las muslos y en las piernas de la rueda | 20% |
 | Soporte | no | no |
 | Borde de adherencia (*brim*) | 5 mm en el chasis, en la cubierta y en las espinillas | no |
 
@@ -101,7 +101,7 @@ Antes: la [fase 2](../eletronica/README.es.md) muestra cómo poner los servos en
 5. Encaja la horquilla por fuera del servo, con 2 arandelas entre el rodamiento y la cuna.
 6. Fija el disco con 4 tornillos M3 × 8 y el rodamiento con 1 tornillo M3 × 10, los dos por fuera.
 
-**Ángulo de cada junta con el servo en el centro:** giro 30° hacia afuera; coxa 30° por encima de la horizontal; rodilla 69° entre el fémur y la espinilla (0° sería estirada); cadera 40° por debajo de la horizontal. El eje tiene 25 dientes, así que el disco entra de 14,4° en 14,4°. Acércate lo más que puedas; el resto se ajusta en el programa.
+**Ángulo de cada junta con el servo en el centro:** giro 30° hacia afuera; muslo 30° por encima de la horizontal; rodilla 69° entre el fémur y la espinilla (0° sería estirada); cadera 40° por debajo de la horizontal. El eje tiene 25 dientes, así que el disco entra de 14,4° en 14,4°. Acércate lo más que puedas; el resto se ajusta en el programa.
 
 ### 1. Servos en el chasis
 ![Servos en el chasis](imagens/passo-01-servos-no-chassi.jpg)
@@ -123,7 +123,7 @@ Monta la pata en el chasis como cualquier junta. El tornillo del rodamiento qued
 ### 4. Patas delanteras
 ![Pata delantera](imagens/passo-04-perna-dianteira.jpg)
 
-Monta fuera del cuerpo: coxa, fémur, espinilla. El fémur es igual en ambos lados. **La coxa y la espinilla tienen lado** (`esq` y `dir`). El disco de todos los servos de la pata queda orientado hacia afuera del robot.
+Monta fuera del cuerpo: muslo, fémur, espinilla. El fémur es igual en ambos lados. **La muslo y la espinilla tienen lado** (`esq` y `dir`). El disco de todos los servos de la pata queda orientado hacia afuera del robot.
 
 Para cerrar la espinilla:
 
@@ -133,7 +133,7 @@ Para cerrar la espinilla:
 ### 5. Patas en el cuerpo
 ![Patas en el cuerpo](imagens/passo-05-pernas-no-corpo.jpg)
 
-Encaja la horquilla de la coxa en el servo de giro. Mueve cada junta con la mano, despacio y sin energía: nada puede rozar.
+Encaja la horquilla de la muslo en el servo de giro. Mueve cada junta con la mano, despacio y sin energía: nada puede rozar.
 
 ### 6. Estante de la electrónica
 ![Estante](imagens/passo-06-prateleira-da-eletronica.jpg)
@@ -143,7 +143,7 @@ Las placas se sujetan con bridas por las ranuras, con una cinta aislante gruesa 
 ### 7. Cubierta
 ![Cubierta](imagens/passo-07-capa.jpg)
 
-Pasa el interruptor por el techo (recorte de 19 × 13 mm). Fíjala con 1 tornillo a cada lado y 1 atrás.
+Pasa el interruptor por el techo (recorte de 19 × 13 mm). Fija la cubierta con 1 tornillo a cada lado y 1 atrás.
 
 ## Lo que se verificó en la computadora
 
@@ -166,11 +166,11 @@ Calculado con una punta en el aire y la otra sosteniendo el frente, en el peor m
 
 | Junta | Esfuerzo | De lo que el servo aguanta bloqueado (32 kgf·cm a 6 V) |
 |---|---|---|
-| Coxa | 6,0 kgf·cm | 19% |
+| Muslo | 6,0 kgf·cm | 19% |
 | Rodilla | 2,6 kgf·cm | 8% |
 | Cadera | 2,1 kgf·cm | 6% |
 
-A la altura más baja probada, la coxa llega a 6,4 kgf·cm (20%). El cálculo es estático, sin el tirón del paso. Por eso el límite del proyecto es 25%.
+A la altura más baja probada, la muslo llega a 6,4 kgf·cm (20%). El cálculo es estático, sin el tirón del paso. Por eso el límite del proyecto es 25%.
 
 **¿Sirve un servo más débil?** Uno de 20 kgf·cm quedaría en 32%: el cálculo cierra, pero se calienta más. Uno de 10 kgf·cm superaría el 60% y no se recomienda. **Atención con el DS3218, el de 20 kgf·cm más común:** su aleta queda a 24,5 mm del fondo, y no a 27,7 ([ficha](https://m.media-amazon.com/images/I/81p5zAoqJ0L.pdf)). Para usarlo, cambia `SV_ABA_Z`, `SV_TOPO` y `HORN_Z` en `cad/parametros.py`, genera todo y ejecuta el verificador.
 
@@ -178,9 +178,9 @@ A la altura más baja probada, la coxa llega a 6,4 kgf·cm (20%). El cálculo es
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python cad/gerar.py        # STL em mecanica/stl
-.venv/bin/python cad/verificar.py    # tem de terminar em TUDO PASSOU
-.venv/bin/python cad/mesas.py        # 3MF em mecanica/mesas
-.venv/bin/python cad/espiar.py --todas   # imagens desta página
-.venv/bin/python cad/exporta_h.py    # leva as medidas para o programa do robô
+.venv/bin/python cad/gerar.py        # STL en mecanica/stl
+.venv/bin/python cad/verificar.py    # tiene que terminar en TUDO PASSOU
+.venv/bin/python cad/mesas.py        # 3MF en mecanica/mesas
+.venv/bin/python cad/espiar.py --todas   # imágenes de esta página
+.venv/bin/python cad/exporta_h.py    # lleva las medidas al programa del robot
 ```

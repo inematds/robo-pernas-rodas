@@ -41,12 +41,12 @@ Referencias del cálculo: servo **DSSERVO DS3235 de 180°** (32 kgf·cm y 2,1 A 
 
 ### Servos en el PCA9685
 
-| | Giro | Coxa | Rodilla | Cadera |
+| | Giro | Muslo | Rodilla | Cadera |
 |---|---|---|---|---|
 | Izquierda | 0 | 1 | 2 | 3 |
 | Derecha | 4 | 5 | 6 | 7 |
 
-El cable del servo mide 30 cm. Usa una extensión de 30 cm en las 2 coxas y en las 2 rodillas.
+El cable del servo mide 30 cm. Usa una extensión de 30 cm en las 2 muslos y en las 2 rodillas.
 
 ## Consumo calculado
 
@@ -66,7 +66,7 @@ Por qué un convertidor de 10 A: el peor uso previsto pide 6,2 A. Con 10 A queda
 
 - La LiPo no perdona: cárgala en su propio cargador, con balanceador, sobre una superficie que no se incendie, y contigo cerca.
 - El fusible va **a menos de 10 cm** de la batería. Existe para el **cortocircuito**, cuando pasan decenas de amperes y se abre rápido.
-- **El fusible no protege los servos bloqueados.** Un fusible de 10 A puede soportar 12 A durante minutos. Robot atascado, servo zumbando u olor a quemado: presiona DESARMAR o el interruptor. El programa no sabe cuándo se bloquea un servo.
+- **El fusible no protege los servos bloqueados.** Un fusible de 10 A puede soportar 12 A durante minutos. Robot atascado, servo zumbando u olor a sobrecalentamiento: presiona DESARMAR o el interruptor. El programa no sabe cuándo se bloquea un servo.
 - **Rueda atascada, con el robot armado:** el programa desarma todo en hasta 3 segundos, siempre que la velocidad pedida supere los 12 mm/s. Por debajo de eso no lo detecta. No cuentes solo con él: si ves la rueda atascada, desarma.
 - **En la prueba de motor (`z`)**, cada pulso dura como máximo 0,7 segundos. Se detiene antes si la batería cae o si la rueda no gira.
 - Por debajo de 10,5 V no arma, no centra los servos y no prueba motores. Si ya está encendido, suelta todo si permanece 2 segundos por debajo de 9,9 V (3,3 V por celda). Pon también una alarma de celda, de esas que pitan.
@@ -79,19 +79,19 @@ Por qué un convertidor de 10 A: el peor uso previsto pide 6,2 A. Con 10 A queda
 Por la terminal (Linux o Mac), en una computadora limpia:
 
 ```bash
-# 1. a ferramenta
+# 1. la herramienta
 mkdir -p ~/.local/bin
 curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=~/.local/bin sh
 export PATH="$HOME/.local/bin:$PATH"
-# 2. o suporte ao ESP32 (baixa centenas de MB)
+# 2. el soporte para ESP32 (descarga cientos de MB)
 URL=https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli core update-index --additional-urls $URL
-arduino-cli core install esp32:esp32@3.3.12 --additional-urls $URL   # a versão testada
-# 3. a senha: troque WIFI_SENHA em firmware/robo_pernas_rodas/config.h
+arduino-cli core install esp32:esp32@3.3.12 --additional-urls $URL   # la versión probada
+# 3. la contraseña: cambia WIFI_SENHA en firmware/robo_pernas_rodas/config.h
 arduino-cli compile --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
-# 4. a porta: ligue o cabo USB e veja o nome (ttyUSB0, ttyACM0, cu.usbserial…)
+# 4. el puerto: conecta el cable USB y mira el nombre (ttyUSB0, ttyACM0, cu.usbserial…)
 arduino-cli board list
-PORTA=<a porta que apareceu na lista>      # por exemplo /dev/ttyACM0
+PORTA=/dev/ttyACM0   # cámbialo por el que apareció en la lista
 arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 arduino-cli monitor -p $PORTA -c baudrate=115200
 ```
@@ -110,7 +110,7 @@ Con el robot armado, déjelo sobre un soporte, con **pies y ruedas en el aire**,
 2. **ESP32 y PCA9685, sin batería y sin servo:** conecte entre las dos placas solo `3V3`, `GND`, `SDA`, `SCL` y `OE`. Conecte el cable USB. El monitor muestra `PCA9685 ok`. Si muestra `AUSENTE`, revise esos 5 cables.
 3. **Un servo a la vez, fuera del robot:** con todo apagado, conecte el convertidor de 6 V al `V+` y el divisor de la batería al pin 36. Cable de 5 V del ESP32 suelto, cable USB en su lugar, batería conectada. Comando `c`: el servo va al centro y se detiene. ¿Respondió `bateria em 0.0 V`? El divisor no está conectado.
 4. **Motores:** conecte el TB6612, los motores y los encoders. Comando `z`. Cada uno gira por menos de 1 segundo. Tiene que ser **hacia adelante**. Si giró al revés, cambie `SINAL_MOTOR`; si el encoder está invertido, cambie `SINAL_ENC`, en `config.h`.
-5. **Articulaciones:** con el robot armado, `c` de nuevo. Ajuste cada articulación con `j <lado> <junta> <graus>` (lado 0 izquierda, 1 derecha; articulación 0 giro, 1 coxa, 2 rodilla, 3 cadera) y guarde con `g`.
+5. **Articulaciones:** con el robot armado, `c` de nuevo. Ajuste cada articulación con `j <lado> <junta> <graus>` (lado 0 izquierda, 1 derecha; articulación 0 giro, 1 muslo, 2 rodilla, 3 cadera) y guarde con `g`.
 6. **Batería:** comando `?`. El valor tiene que coincidir con el del multímetro.
 7. **Armar en el soporte, todavía con el cable:** comando `a`, después `p 20 0`. Las piernas caminan en el aire. ¿Una articulación se fue hacia el lado equivocado? Desarme con `d` y cambie su signo en `SINAL`, en `nucleo.h`.
 8. **En el suelo**, sin el cable (vea la regla del USB), desde el celular y con la mano cerca del interruptor.
@@ -136,8 +136,8 @@ En el celular: conéctese a la red `robo-pernas-rodas` y abra `http://192.168.4.
 ## Probado sin hardware
 
 ```bash
-bash firmware/teste/rodar.sh                 # 24 testes da lógica, no PC
-.venv/bin/python cad/conferir_firmware.py    # passa a trajetória do programa pelo desenho 3D
+bash firmware/teste/rodar.sh                 # 26 pruebas de la lógica, en la PC
+.venv/bin/python cad/conferir_firmware.py    # pasa la trayectoria del programa por el diseño 3D
 ```
 
 La segunda línea es la más útil: toma cada posición que envía el programa y verifica en el diseño si alguna pieza choca, si el robot se mantiene en pie y si las puntas están realmente en el suelo. Pasó las 6 etapas. El menor margen de equilibrio fue de 12 mm.

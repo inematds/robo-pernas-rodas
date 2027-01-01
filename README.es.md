@@ -57,8 +57,8 @@ Este kit te sirve para construir un robot que camina y rueda, sabiendo de antema
 
 Para solo imprimir y armar, descarga las camas y sigue los manuales. Para cambiar el diseño o grabar el programa:
 
-- **Diseño:** Python 3.12 y las bibliotecas de [`requirements.txt`](requirements.txt). La geometría usa `manifold3d`, que entrega una malla cerrada por construcción. Blender es opcional, solo para render realista (`cad/cenas.py`).
-- **Programa:** `arduino-cli` o Arduino IDE, con el núcleo `esp32:esp32` (probado en el 3.3.12). Ninguna biblioteca extra. La instalación desde cero está en [Grabar el programa](eletronica/README.es.md).
+- **Diseño:** Python 3.12 y las bibliotecas de [`requirements.txt`](requirements.txt). La geometría usa `manifold3d`, que entrega una malla cerrada por construcción. Blender es opcional, solo para render realista (`cad/cenas.py`) (este camino todavía no se ha probado).
+- **Programa:** `arduino-cli` o Arduino IDE, con el núcleo `esp32:esp32` (probado en el 3.3.12). Ninguna biblioteca extra. La instalación desde cero está en [Grabar el programa](eletronica/README.es.md#grabar-el-programa).
 - **Pruebas:** `g++` con C++17.
 
 | Carpeta | Contenido |
@@ -83,10 +83,10 @@ Para solo imprimir y armar, descarga las camas y sigue los manuales. Para cambia
 | 4 | Generar, verificar y acomodar las mesas | `.venv/bin/python cad/gerar.py && .venv/bin/python cad/verificar.py && .venv/bin/python cad/mesas.py` | ⚙️ |
 | 5 | Pasar las medidas al programa y probar | `.venv/bin/python cad/exporta_h.py && bash firmware/teste/rodar.sh && .venv/bin/python cad/conferir_firmware.py` | ⚙️ |
 | 6 | Comprar el resto e imprimir las mesas 2 a 8 | `mecanica/mesas/` | 🧠 |
-| 7 | Cambiar la contraseña del Wi-Fi y grabar el ESP32 | [eletronica/README.md](eletronica/README.es.md) | ⚙️ |
+| 7 | Cambiar la contraseña del Wi-Fi y grabar el ESP32 | [eletronica/README.md](eletronica/README.es.md#grabar-el-programa) | ⚙️ |
 | 8 | Poner los servos en el centro, todavía sueltos | comando `c` en el monitor serial | 🧠 |
-| 9 | Armar | [mecanica/README.md](mecanica/README.es.md) | 🧠 |
-| 10 | Encender en el orden seguro, con el robot en el soporte | [eletronica/README.md](eletronica/README.es.md) | 🧠 |
+| 9 | Armar | [mecanica/README.md](mecanica/README.es.md#montar-paso-a-paso) | 🧠 |
+| 10 | Encender en el orden seguro, con el robot en el soporte | [eletronica/README.md](eletronica/README.es.md#encender-por-primera-vez-en-este-orden) | 🧠 |
 | 11 | Ajustar las articulaciones y guardar | comandos `j` y `g` | 🧠 |
 | 12 | Caminar en el piso | celular en `http://192.168.4.1` | 🧠 |
 | 13 | Publicar un cambio | `git push` (GitHub Pages con Actions) | 🧠 |
@@ -96,7 +96,7 @@ Para solo imprimir y armar, descarga las camas y sigue los manuales. Para cambia
 | | |
 |---|---|
 | Diseño 3D | pasó todas las pruebas del [verificador](mecanica/verificacao-saida.txt) el 01/01/2027 |
-| Programa | compila para el ESP32; 24 pruebas pasan en la computadora |
+| Programa | compila para el ESP32; 26 pruebas pasan en la computadora |
 | Impresión, armado, cableado, robot caminando | **no realizados** |
 
 Lo que solo el banco de trabajo dirá: holgura real de los encajes, adherencia de la goma, calentamiento de los servos, flexión del plástico y tirón del paso.

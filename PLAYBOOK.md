@@ -136,7 +136,7 @@ Com o ESP32 no cabo USB, e mais nada ligado a ele, descubra a porta e grave:
 
 ```bash
 arduino-cli board list
-PORTA=<a porta que apareceu na lista>
+PORTA=/dev/ttyACM0   # troque pelo que apareceu na lista
 arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 arduino-cli monitor -p $PORTA -c baudrate=115200
 ```

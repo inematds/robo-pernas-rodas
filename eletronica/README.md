@@ -91,7 +91,7 @@ arduino-cli core install esp32:esp32@3.3.12 --additional-urls $URL   # a versão
 arduino-cli compile --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 # 4. a porta: ligue o cabo USB e veja o nome (ttyUSB0, ttyACM0, cu.usbserial…)
 arduino-cli board list
-PORTA=<a porta que apareceu na lista>      # por exemplo /dev/ttyACM0
+PORTA=/dev/ttyACM0   # troque pelo que apareceu na lista
 arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 arduino-cli monitor -p $PORTA -c baudrate=115200
 ```
@@ -136,7 +136,7 @@ No celular: entre na rede `robo-pernas-rodas` e abra `http://192.168.4.1`. Segur
 ## Testado sem hardware
 
 ```bash
-bash firmware/teste/rodar.sh                 # 24 testes da lógica, no PC
+bash firmware/teste/rodar.sh                 # 26 testes da lógica, no PC
 .venv/bin/python cad/conferir_firmware.py    # passa a trajetória do programa pelo desenho 3D
 ```
 

@@ -9,7 +9,7 @@ Precios **vistos el 01/01/2027**, sin envío. Donde no hay precio, es porque no 
 | Pieza | Cant. | Qué verificar | Precio |
 |---|---|---|---|
 | Servo **DSSERVO DS3235 de 180°** (35 kg a 7,4 V; 32 kgf·cm a 6 V) | 8 | 180°, no 270° ni rotación continua. Pestaña a 27,7 mm del fondo | no encontrado |
-| Motor de 25 mm 12 V con caja **47:1 y encoder**, **baja potencia** (Pololu n.º 4885 o JGA25-370/371 equivalente, 100 a 150 rpm) | 2 | **Corriente de bloqueo de hasta 1 A.** La versión de alta potencia quema el puente H | no encontrado en Brasil |
+| Motor de 25 mm 12 V con reductora **47:1 y encoder**, **baja potencia** (Pololu n.º 4885 o JGA25-370/371 equivalente, 100 a 150 rpm) | 2 | **Corriente de bloqueo de hasta 1 A.** La versión de alta potencia quema el puente H | no encontrado en Brasil |
 | Convertidor de **6 V, 10 A continuos**, que acepte batería 3S (UBEC de aeromodelo) | 1 | La ficha tiene que decir "continuo". Los módulos XL4016 anunciados como "8 A" se refieren a corriente máxima | no encontrado con ficha que lo confirme |
 
 Estas tres piezas concentran el costo, y por eso **no doy un total**.
@@ -39,7 +39,7 @@ Estas tres piezas concentran el costo, y por eso **no doy un total**.
 | Disco de aluminio 25T, 20 mm, 4 agujeros M3 | 8 | R$ 8,50 cada uno en [Tech Sul](https://techsuleletronicos.com.br/product/horn-disco-metalico-20mm-25t-para-servo-motor/) |
 | Rodamiento 623ZZ (3 × 10 × 4 mm) | 8 | R$ 4,99 cada uno en [Saravati](https://www.saravati.com.br/rolamento-623zz-3x10x4mm-blindagem-de-aco.html) |
 | Esfera de acero de 16 mm | 1 | R$ 29,90 por 10 en [Intebra](https://loja.intebra.com.br/produtos/esfera-de-aco-cromo-16mm-10-unidades-p0ycf/), agotada en esa fecha |
-| Tornillos, tuercas y arandelas M3, y 2 tornillos M2 × 25 con tuerca | | cantidades en la [tabla de mecánica](mecanica/README.es.md) |
+| Tornillos, tuercas y arandelas M3, y 2 tornillos M2 × 25 con tuerca | | cantidades en la [tabla de mecánica](mecanica/README.es.md#tornillos-y-piezas-pequeñas) |
 | Filamento PETG | cerca de 760 g | compra 1 kg |
 | Filamento TPU 95A | cerca de 40 g | |
 

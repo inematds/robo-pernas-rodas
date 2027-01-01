@@ -221,10 +221,10 @@ struct PulsoTeste {
   enum Fim { SEGUE, OK, PRESA, BATERIA };
   // chamada a cada 20 ms com a tensão lida agora e as contagens desde o começo
   Fim passo(float volts, long contagens, float dt) {
+    if (volts < (t == 0 ? 10.5f : 9.9f)) return BATERIA;          // para começar cada motor: 10,5 V; já girando: 9,9 V
     t += dt;
-    if (volts < 9.9f) return BATERIA;
     if (t > 0.3f && labs(contagens) < 10) return PRESA;
-    return t >= 0.7f ? OK : SEGUE;
+    return t > 0.67f ? OK : SEGUE;                                // 0,68 s: nunca passa de 0,7
   }
 };
 

@@ -5,10 +5,10 @@
 Un robot de mesa de trabajo con dos patas adelante y dos patas con ruedas atrás. Al final tienes las piezas impresas, la electrónica conectada y un robot que camina desde el celular.
 
 ```
-parametros.py ──► gerar.py ──► STL ──► mesas.py ──► 3MF ──► impressora ──► montagem ─┐
-      │              └──► verificar.py (bate? cai? aguenta?)                          ├─► robô
+parametros.py ──► gerar.py ──► STL ──► mesas.py ──► 3MF ──► impresora ──► ensamblaje ─┐
+      │              └──► verificar.py (¿encaja? ¿se cae? ¿aguanta?)                  ├─► robot
       └──► exporta_h.py ──► geometria.h ──► nucleo.h ──► ESP32 ───────────────────────┘
-                                               └──► teste no PC ──► conferir_firmware.py
+                                               └──► prueba en la PC ──► conferir_firmware.py
 ```
 
 El punto central: **las medidas viven en un solo archivo.** Las piezas, las pruebas y el programa leen del mismo lugar.
@@ -30,23 +30,23 @@ El punto central: **las medidas viven en un solo archivo.** Las piezas, las prue
 ```
 robo-pernas-rodas/
 ├── cad/
-│   ├── parametros.py          todas as medidas, massas e limites de junta
-│   ├── geo.py                 formas básicas (caixa, cilindro, prisma, casco)
-│   ├── modelo.py              as peças, a montagem e a cinemática
-│   ├── gerar.py               grava os STL na posição de impressão
-│   ├── verificar.py           malha, mesa, choques, folga, equilíbrio, esforço
-│   ├── mesas.py               arruma as peças em mesas de 220 mm
-│   ├── espiar.py              imagens rápidas, sem Blender
-│   ├── cenas.py, render.py    render realista no Blender (opcional)
-│   ├── imagens_guia.py        imagens do guia
-│   ├── exporta_h.py           leva as medidas para o programa
-│   └── conferir_firmware.py   confronta o programa com o desenho
-├── mecanica/                  STL, 3MF, imagens, manual, resultado dos testes
+│   ├── parametros.py          todas las medidas, masas y límites de las articulaciones
+│   ├── geo.py                 formas básicas (caja, cilindro, prisma, casco)
+│   ├── modelo.py              las piezas, el ensamblaje y la cinemática
+│   ├── gerar.py               genera los STL en la posición de impresión
+│   ├── verificar.py           malla, cama, colisiones, holgura, equilibrio, esfuerzo
+│   ├── mesas.py               acomoda las piezas en camas de 220 mm
+│   ├── espiar.py              imágenes rápidas, sin Blender
+│   ├── cenas.py, render.py    render realista en Blender (opcional)
+│   ├── imagens_guia.py        imágenes de la guía
+│   ├── exporta_h.py           lleva las medidas al programa
+│   └── conferir_firmware.py   compara el programa con el diseño
+├── mecanica/                  STL, 3MF, imágenes, manual, resultado de las pruebas
 ├── eletronica/                manual, esquema, consumo
 ├── firmware/
-│   ├── robo_pernas_rodas/     programa do ESP32
-│   └── teste/                 testes que rodam no computador
-├── guia/                      página do projeto
+│   ├── robo_pernas_rodas/     programa del ESP32
+│   └── teste/                 pruebas que se ejecutan en la computadora
+├── guia/                      página del proyecto
 └── LISTA-DE-COMPRAS.md, ANALISE-DO-VIDEO.md, FALHAS.md
 ```
 
@@ -59,7 +59,7 @@ git clone https://github.com/inematds/robo-pernas-rodas.git && cd robo-pernas-ro
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-La herramienta del ESP32 solo se usa en el paso 5. Para instalarla en una computadora limpia, sigue [Grabar el programa](eletronica/README.es.md), puntos 1 y 2.
+La herramienta del ESP32 solo se usa en el paso 5. Para instalarla en una computadora limpia, sigue [Grabar el programa](eletronica/README.es.md#grabar-el-programa), puntos 1 y 2.
 
 Verificación: `.venv/bin/python -c "import manifold3d, trimesh; print('ok')"` → `ok`
 
@@ -68,11 +68,11 @@ Verificación: `.venv/bin/python -c "import manifold3d, trimesh; print('ok')"` �
 Mide el servo, el disco y el motor que compraste y ajusta [`cad/parametros.py`](cad/parametros.py). Lo que más cambia de una marca a otra:
 
 ```python
-SV_ABA_Z, SV_ABA_E, SV_ABA_C = 27.7, 2.5, 54.5   # altura, espessura e comprimento da aba do servo
-SV_TOPO = 40.4                                   # altura da caixa
-HORN_Z = 45.5                                    # do fundo do servo até a face de fora do disco
-HORN_R, HORN_PCD, HORN_E = 10.0, 14.0, 4.5       # disco: raio, círculo dos furos, altura
-MOT_D, MOT_L = 25.0, 66.5                        # motor: diâmetro e comprimento com encoder
+SV_ABA_Z, SV_ABA_E, SV_ABA_C = 27.7, 2.5, 54.5   # altura, espesor y largo de la pestaña del servo
+SV_TOPO = 40.4                                   # altura de la caja
+HORN_Z = 45.5                                    # desde el fondo del servo hasta la cara exterior del disco
+HORN_R, HORN_PCD, HORN_E = 10.0, 14.0, 4.5       # disco: radio, círculo de los agujeros, altura
+MOT_D, MOT_L = 25.0, 66.5                        # motor: diámetro y largo con encoder
 ```
 
 Pedido para la IA:
@@ -94,7 +94,7 @@ Verificación: la última línea del verificador → `TUDO PASSOU · massa 1897 
 
 Las pruebas que vale la pena copiar para cualquier robot:
 
-- **Choque entre piezas:** cruza cada par de piezas, con servos, motores y batería en su lugar, en 154 posiciones.
+- **Choque entre piezas:** comprueba si hay interferencia entre cada par de piezas en 154 posiciones, con servos, motores y batería en su lugar.
 - **Control negativo:** pone la rodilla en un ángulo imposible y exige que la prueba lo detecte. Una prueba que nunca falla no demuestra nada.
 - **Equilibrio:** encuentra el centro de masa con una punta en el aire y mide la distancia hasta el borde del triángulo de apoyo.
 - **Esfuerzo:** calcula cuánto sostiene cada servo en el peor momento y exige como máximo el 25% de lo que aguanta bloqueado.
@@ -136,7 +136,7 @@ Con el ESP32 conectado al cable USB, y nada más conectado a él, averigua el pu
 
 ```bash
 arduino-cli board list
-PORTA=<a porta que apareceu na lista>
+PORTA=/dev/ttyACM0   # cámbielo por el que apareció en la lista
 arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 arduino-cli monitor -p $PORTA -c baudrate=115200
 ```
@@ -144,19 +144,19 @@ Verificación: el monitor muestra `PCA9685 AUSENTE. Rede robo-pernas-rodas…`. 
 
 ### Paso 6 · Cupón, después las piezas 🧠 (aún no hecho)
 
-Imprime `mecanica/mesas/01-cupom.3mf` y sigue [Qué verificar en el cupón](mecanica/README.es.md). Si el encaje salió mal, vuelve al paso 2. Si salió bien, imprime las camas 2 a 8.
+Imprime `mecanica/mesas/01-cupom.3mf` y sigue [Qué verificar en el cupón](mecanica/README.es.md#qué-verificar-en-el-cupón). Si el encaje salió mal, vuelve al paso 2. Si salió bien, imprime las camas 2 a 8.
 
 Verificación: el servo entra sin forzar, los 4 agujeros coinciden con el disco y el rodamiento entra con el dedo.
 
 ### Paso 7 · Banco de pruebas 🧠 (aún no hecho)
 
-Arma la parte eléctrica **fuera del robot** y haz las pruebas 1 a 4 de [Encender por primera vez](eletronica/README.es.md).
+Arma la parte eléctrica **fuera del robot** y haz las pruebas 1 a 4 de [Encender por primera vez](eletronica/README.es.md#encender-por-primera-vez-en-este-orden).
 
 Verificación: 6,0 V y 5,0 V en el multímetro; `PCA9685 ok` en el monitor, con el ESP32 y el PCA9685 conectados; cada motor hacia adelante.
 
 ### Paso 8 · Armar 🧠 (aún no hecho)
 
-Con los servos en el centro (`c`), sigue [Armar, paso a paso](mecanica/README.es.md).
+Con los servos en el centro (`c`), sigue [Montar, paso a paso](mecanica/README.es.md#montar-paso-a-paso).
 
 Verificación: sin energía, cada articulación gira con la mano de extremo a extremo y no roza.
 

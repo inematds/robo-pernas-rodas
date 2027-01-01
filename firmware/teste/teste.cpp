@@ -91,6 +91,11 @@ int main(int n, char** a) {
   printf("       roda presa: desarma em %.1f s a 40 mm/s, %.1f s a 14 mm/s, %.1f s a 200 mm/s\n", presa_em(1, true), presa_em(.35f, true), presa_em(5, true));
   TESTE("roda travada: desarma em ate 3,1 s", presa_em(1, true) < 3.1f && presa_em(.35f, true) < 3.1f && presa_em(5, true) < 3.1f);
   TESTE("roda livre nunca desarma", presa_em(1, false) > 90 && presa_em(.35f, false) > 90 && presa_em(5, false) > 90);
+  auto inicio_ = [](float v) { PulsoTeste q; return q.passo(v, 0, 0); };
+  TESTE("teste de motor: entre 9,9 e 10,5 V nao liga o motor seguinte", inicio_(10.2f) == PulsoTeste::BATERIA && inicio_(10.6f) == PulsoTeste::SEGUE);
+  PulsoTeste dur; int ticks = 0; dur.passo(12, 0, 0); do ticks++; while (dur.passo(12, ticks * 5, .02f) == PulsoTeste::SEGUE);
+  printf("       pulso de teste: %.2f s\n", ticks * .02f);
+  TESTE("teste de motor: pulso nao passa de 0,7 s", ticks * .02f <= .7f);
   auto pulso_ = [](float v0, float v1, long por_tick) {       // tensão cai de v0 para v1 no meio do pulso
     PulsoTeste q; PulsoTeste::Fim f_ = q.passo(v0, 0, 0); int k = 0;
     while (f_ == PulsoTeste::SEGUE) { k++; f_ = q.passo(k < 10 ? v0 : v1, k * por_tick, .02f); }

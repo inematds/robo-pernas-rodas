@@ -28,7 +28,7 @@ There is **one module that repeats across all 8 joints**. Once you learn to asse
 |---|---|---|---|
 | 1 | [`01-cupom`](mesas/01-cupom.3mf) **print this before anything else** | PETG | 16 g |
 | 2 | [`02-chassi`](mesas/02-chassi.3mf) (chassis and ball post) | PETG | 194 g |
-| 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 coxa parts, 2 femurs) | PETG | 162 g |
+| 3 | [`03-pernas-da-frente`](mesas/03-pernas-da-frente.3mf) (2 thigh brackets, 2 femurs) | PETG | 162 g |
 | 4 | [`04-canelas`](mesas/04-canelas.3mf) (2 shins and 2 lids) | PETG | 124 g |
 | 5 | [`05-pernas-de-tras-e-rodas`](mesas/05-pernas-de-tras-e-rodas.3mf) | PETG | 177 g |
 | 6 | [`06-prateleira`](mesas/06-prateleira.3mf) | PETG | 21 g |
@@ -41,7 +41,7 @@ The weight is based on part volume, without a slicer. Your slicer will show the 
 |---|---|---|
 | Nozzle and layer | 0.4 mm · 0.2 mm | 0.4 mm · 0.2 mm |
 | Walls | 4 (1.6 mm) | 3 |
-| Infill | 30% gyroid; **100%** on both femurs, the coxa parts and the wheel legs | 20% |
+| Infill | 30% gyroid; **100%** on both femurs, the thigh brackets and the wheel legs | 20% |
 | Supports | no | no |
 | Brim | 5 mm on the chassis, cover and shins | no |
 
@@ -123,7 +123,7 @@ Mount the leg on the chassis like any other joint. The bearing screw is on the i
 ### 4. Front legs
 ![Front leg](imagens/passo-04-perna-dianteira.jpg)
 
-Assemble it off the body: coxa part, femur, shin. The femur is the same on both sides. **The coxa part and shin are sided** (`esq` and `dir`). The disc of every servo on the leg faces the outside of the robot.
+Assemble it off the body: thigh bracket, femur, shin. The femur is the same on both sides. **The thigh bracket and shin are sided** (`esq` and `dir`). The disc of every servo on the leg faces the outside of the robot.
 
 To close up the shin:
 
@@ -133,7 +133,7 @@ To close up the shin:
 ### 5. Legs on the body
 ![Legs on the body](imagens/passo-05-pernas-no-corpo.jpg)
 
-Fit the coxa part fork onto the yaw servo. Move each joint by hand, slowly and with the power off: nothing should rub.
+Fit the fork on the thigh bracket onto the yaw servo. Move each joint by hand, slowly and with the power off: nothing should rub.
 
 ### 6. Electronics shelf
 ![Shelf](imagens/passo-06-prateleira-da-eletronica.jpg)
@@ -178,9 +178,9 @@ At the lowest height tested, the hip lift joint reaches 6.4 kgf·cm (20%). The c
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python cad/gerar.py        # STL em mecanica/stl
-.venv/bin/python cad/verificar.py    # tem de terminar em TUDO PASSOU
-.venv/bin/python cad/mesas.py        # 3MF em mecanica/mesas
-.venv/bin/python cad/espiar.py --todas   # imagens desta página
-.venv/bin/python cad/exporta_h.py    # leva as medidas para o programa do robô
+.venv/bin/python cad/gerar.py        # STL in mecanica/stl
+.venv/bin/python cad/verificar.py    # must end with TUDO PASSOU
+.venv/bin/python cad/mesas.py        # 3MF in mecanica/mesas
+.venv/bin/python cad/espiar.py --todas   # images on this page
+.venv/bin/python cad/exporta_h.py    # carries the measurements over to the robot's program
 ```

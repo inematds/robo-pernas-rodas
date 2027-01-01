@@ -6,7 +6,7 @@ A benchtop robot with two legs in front and two wheeled legs in the back. At the
 
 ```
 parametros.py ──► gerar.py ──► STL ──► mesas.py ──► 3MF ──► printer ──► assembly ────┐
-      │              └──► verificar.py (collides? tips? holds?)                       ├─► robot
+      │              └──► verificar.py (fits? falls? holds up?)                       ├─► robot
       └──► exporta_h.py ──► geometria.h ──► nucleo.h ──► ESP32 ───────────────────────┘
                                                └──► test on PC ──► conferir_firmware.py
 ```
@@ -30,16 +30,16 @@ The central point: **the measurements live in a single file.** The parts, the te
 ```
 robo-pernas-rodas/
 ├── cad/
-│   ├── parametros.py          all measurements, masses and joint limits
+│   ├── parametros.py          all dimensions, masses and joint limits
 │   ├── geo.py                 basic shapes (box, cylinder, prism, hull)
 │   ├── modelo.py              the parts, the assembly and the kinematics
 │   ├── gerar.py               writes the STLs in print orientation
 │   ├── verificar.py           mesh, bed, collisions, clearance, balance, load
 │   ├── mesas.py               arranges the parts on 220 mm beds
 │   ├── espiar.py              quick images, without Blender
-│   ├── cenas.py, render.py    realistic rendering in Blender (optional)
+│   ├── cenas.py, render.py    realistic render in Blender (optional)
 │   ├── imagens_guia.py        guide images
-│   ├── exporta_h.py           carries the measurements over to the program
+│   ├── exporta_h.py           carries the dimensions over to the program
 │   └── conferir_firmware.py   checks the program against the design
 ├── mecanica/                  STL, 3MF, images, manual, test results
 ├── eletronica/                manual, schematic, power consumption
@@ -59,7 +59,7 @@ git clone https://github.com/inematds/robo-pernas-rodas.git && cd robo-pernas-ro
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-The ESP32 tool is only used in step 5. To install it on a clean computer, follow [Gravar o programa](eletronica/README.en.md), items 1 and 2.
+The ESP32 tool is only used in step 5. To install it on a clean computer, follow [Flashing the program](eletronica/README.en.md#flashing-the-program), items 1 and 2.
 
 Check: `.venv/bin/python -c "import manifold3d, trimesh; print('ok')"` → `ok`
 
@@ -68,11 +68,11 @@ Check: `.venv/bin/python -c "import manifold3d, trimesh; print('ok')"` → `ok`
 Measure the servo, the horn, and the motor you bought and adjust [`cad/parametros.py`](cad/parametros.py). What varies the most from one brand to another:
 
 ```python
-SV_ABA_Z, SV_ABA_E, SV_ABA_C = 27.7, 2.5, 54.5   # altura, espessura e comprimento da aba do servo
-SV_TOPO = 40.4                                   # altura da caixa
-HORN_Z = 45.5                                    # do fundo do servo até a face de fora do disco
-HORN_R, HORN_PCD, HORN_E = 10.0, 14.0, 4.5       # disco: raio, círculo dos furos, altura
-MOT_D, MOT_L = 25.0, 66.5                        # motor: diâmetro e comprimento com encoder
+SV_ABA_Z, SV_ABA_E, SV_ABA_C = 27.7, 2.5, 54.5   # height, thickness and length of the servo flange
+SV_TOPO = 40.4                                   # case height
+HORN_Z = 45.5                                    # from the bottom of the servo to the outer face of the disc
+HORN_R, HORN_PCD, HORN_E = 10.0, 14.0, 4.5       # disc: radius, hole circle, height
+MOT_D, MOT_L = 25.0, 66.5                        # motor: diameter and length with encoder
 ```
 
 Prompt for the AI:
@@ -136,7 +136,7 @@ With the ESP32 on the USB cable, and nothing else connected to it, find the port
 
 ```bash
 arduino-cli board list
-PORTA=<a porta que apareceu na lista>
+PORTA=/dev/ttyACM0   # replace with what showed up in the list
 arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 arduino-cli monitor -p $PORTA -c baudrate=115200
 ```
@@ -144,19 +144,19 @@ Check: the monitor shows `PCA9685 AUSENTE. Rede robo-pernas-rodas…`. Here `AUS
 
 ### Step 6 · Test coupon, then the parts 🧠 (not done yet)
 
-Print `mecanica/mesas/01-cupom.3mf` and follow [O que conferir no cupom](mecanica/README.en.md). If the fit is wrong, go back to step 2. If it is right, print build plates 2 through 8.
+Print `mecanica/mesas/01-cupom.3mf` and follow [What to check on the test coupon](mecanica/README.en.md#what-to-check-on-the-test-coupon). If the fit is wrong, go back to step 2. If it is right, print build plates 2 through 8.
 
 Check: the servo goes in without forcing, the 4 holes line up with the horn, and the bearing goes in with finger pressure.
 
 ### Step 7 · Bench 🧠 (not done yet)
 
-Assemble the electrical part **outside the robot** and run tests 1 through 4 of [Ligar pela primeira vez](eletronica/README.en.md).
+Assemble the electrical part **outside the robot** and run tests 1 through 4 of [Powering on for the first time](eletronica/README.en.md#powering-on-for-the-first-time-in-this-order).
 
 Check: 6.0 V and 5.0 V on the multimeter; `PCA9685 ok` on the monitor, with ESP32 and PCA9685 connected; each motor turning forward.
 
 ### Step 8 · Assemble 🧠 (not done yet)
 
-With the servos centered (`c`), follow [Montar, passo a passo](mecanica/README.en.md).
+With the servos centered (`c`), follow [Build, step by step](mecanica/README.en.md#build-step-by-step).
 
 Check: with no power, each joint turns by hand from end to end and does not scrape.
 
