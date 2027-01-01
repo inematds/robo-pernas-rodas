@@ -13,7 +13,7 @@ parametros.py ──► gerar.py ──► STL ──► mesas.py ──► 3MF 
 
 O ponto central: **as medidas moram num arquivo só.** As peças, os testes e o programa leem do mesmo lugar.
 
-**Até onde isto foi rodado:** os passos 1 a 5 foram rodados em 01/01/2027. Os passos 6 a 9 são o plano da bancada e **ninguém os fez ainda**.
+**Até onde isto foi rodado:** os passos 1 a 5 foram rodados em 01/01/2027, menos a gravação na placa. Os passos 6 a 9 são o plano da bancada e **ninguém os fez ainda**.
 
 ## 2. Antes de começar
 
@@ -123,14 +123,24 @@ Leia firmware/robo_pernas_rodas/nucleo.h e firmware/teste/teste.cpp. Quero <O QU
 falha hoje, depois mude o núcleo. No fim rode firmware/teste/rodar.sh e cad/conferir_firmware.py e me mostre as saídas.
 ```
 
-### Passo 5 · Compilar ⚙️
+### Passo 5 · Compilar e gravar ⚙️
 
 Troque `WIFI_SENHA` em `firmware/robo_pernas_rodas/config.h` e rode:
 
 ```bash
 arduino-cli compile --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 ```
-Conferência: `Sketch uses 1001235 bytes (76%)`, ou perto disso.
+Conferência: `Sketch uses 1002000 bytes (76%)`, ou perto disso.
+
+Com o ESP32 no cabo USB, e mais nada ligado a ele, descubra a porta e grave:
+
+```bash
+arduino-cli board list
+PORTA=<a porta que apareceu na lista>
+arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
+arduino-cli monitor -p $PORTA -c baudrate=115200
+```
+Conferência: o monitor mostra `PCA9685 AUSENTE. Rede robo-pernas-rodas…`. Aqui `AUSENTE` é o certo, porque a placa dos servos ainda não está ligada. **A compilação foi testada; a gravação numa placa, não.**
 
 ### Passo 6 · Cupom, depois as peças 🧠 (não feito ainda)
 
@@ -167,6 +177,7 @@ Não há nada agendado: o programa roda dentro do robô. Para acompanhar, use o 
 | `FALHOU 5 sem interferência` | a saída diz as duas peças e a posição. Veja-as com `cad/espiar.py` |
 | `FALHOU 1 malha fechada` | duas formas se tocam só numa aresta: sobreponha 1 mm |
 | `PCA9685 AUSENTE` | SDA e SCL trocados, ou falta 3,3 V no `VCC` |
+| `motor …: parei, sem contagem` | roda presa, encoder sem energia ou divisor trocado |
 | `encoder invertido` | troque `SINAL_ENC` em `config.h` |
 | `bateria em … V: ligue ou carregue antes` | abaixo de 10,5 V ele não arma nem move nada |
 | `DESARMADO: roda travada ou encoder sem sinal` | solte a roda; se ela gira livre, confira o encoder e o divisor |

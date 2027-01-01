@@ -2,6 +2,7 @@
 // Não usa nada do Arduino: o mesmo arquivo roda no ESP32 e no teste do PC (firmware/teste/teste.cpp).
 #pragma once
 #include <math.h>
+#include <stdlib.h>
 #include "geometria.h"
 
 namespace robo {
@@ -198,17 +199,33 @@ struct Bateria {
 
 // ---- roda travada: manda girar e o encoder não conta --------------------------------------------------------------
 struct Travada {
-  float t_[2] = {0, 0};
-  // true = uma roda está com força e parada há mais de 1 s: quem chama desarma
-  bool passo(const float pwm[2], const float medido[2], float dt) {
+  float forte_[2] = {0, 0}, lenta_[2] = {0, 0};
+  // true = quem chama desarma. Duas regras, só com o robô armado:
+  //  força acima de 35% e roda parada por 1 s; ou pedido acima de 12 mm/s e roda parada por 3 s, com qualquer força.
+  bool passo(const float pwm[2], const float alvo[2], const float medido[2], float dt) {
     bool r = false;
     for (int s = 0; s < 2; s++) {
-      t_[s] = fabsf(pwm[s]) > 0.35f && fabsf(medido[s]) < 0.15f ? t_[s] + dt : 0;
-      r |= t_[s] > 1.0f;
+      bool parada = fabsf(medido[s]) < 0.1f;
+      forte_[s] = parada && fabsf(pwm[s]) > 0.35f ? forte_[s] + dt : 0;
+      lenta_[s] = parada && fabsf(alvo[s]) > 0.3f ? lenta_[s] + dt : 0;
+      r |= forte_[s] > 1.0f || lenta_[s] > 3.0f;
     }
     return r;
   }
-  void zera() { t_[0] = t_[1] = 0; }
+  void zera() { for (int s = 0; s < 2; s++) forte_[s] = lenta_[s] = 0; }
+};
+
+// ---- teste de bancada do motor: pulso curto que se interrompe sozinho ------------------------------------------------
+struct PulsoTeste {
+  float t = 0;
+  enum Fim { SEGUE, OK, PRESA, BATERIA };
+  // chamada a cada 20 ms com a tensão lida agora e as contagens desde o começo
+  Fim passo(float volts, long contagens, float dt) {
+    t += dt;
+    if (volts < 9.9f) return BATERIA;
+    if (t > 0.3f && labs(contagens) < 10) return PRESA;
+    return t >= 0.7f ? OK : SEGUE;
+  }
 };
 
 }  // namespace robo

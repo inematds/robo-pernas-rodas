@@ -62,6 +62,7 @@ static bool escreve_servos() {
 }
 
 // nada recebe força (armar, centro, teste de motor) com bateria baixa ou sem bateria
+static float le_bateria() { return analogReadMilliVolts(PIN_VBAT) * 1e-3f * VBAT_FATOR; }
 static bool bateria_ok() {
   if (bat.estado != Bateria::CORTE && bat.v >= 10.5f) return true;
   Serial.printf("bateria em %.1f V: ligue ou carregue antes\n", bat.v);
@@ -89,12 +90,19 @@ static void estado(char* b, size_t n) {
 static void testa_motores() {
   if (bot.modo != DESARMADO) { Serial.println("desarme antes (d)"); return; }
   if (!bateria_ok()) return;
-  digitalWrite(PIN_STBY, HIGH);
   for (int s = 0; s < 2; s++) {
-    long a = enc[s]; motor(s, 0.35f); delay(700); motor(s, 0); delay(200);
+    const char* nome = s ? "DIREITO" : "ESQUERDO";
+    long a = enc[s];
+    PulsoTeste pulso;
+    PulsoTeste::Fim fim = pulso.passo(le_bateria(), 0, 0);       // confere a bateria antes de dar força a CADA motor
+    if (fim == PulsoTeste::SEGUE) { digitalWrite(PIN_STBY, HIGH); motor(s, 0.35f); }
+    while (fim == PulsoTeste::SEGUE) { delay(20); fim = pulso.passo(le_bateria(), enc[s] - a, 0.02f); }
+    motor(s, 0); digitalWrite(PIN_STBY, LOW);
+    if (fim == PulsoTeste::BATERIA) { Serial.printf("motor %s: parei, bateria caiu para %.1f V\n", nome, le_bateria()); return; }
+    if (fim == PulsoTeste::PRESA) { Serial.printf("motor %s: parei, sem contagem. Roda presa, encoder ou divisor\n", nome); continue; }
+    delay(200);
     long d = (enc[s] - a) * SINAL_ENC[s];
-    Serial.printf("motor %s: %ld contagens. %s\n", s ? "DIREITO" : "ESQUERDO", d,
-                  d > 50 ? "ok: confira se girou para a FRENTE" : d < -50 ? "encoder invertido: troque SINAL_ENC" : "sem contagem: confira encoder e divisor");
+    Serial.printf("motor %s: %ld contagens. %s\n", nome, d, d > 0 ? "ok: confira se girou para a FRENTE" : "encoder invertido: troque SINAL_ENC");
   }
   digitalWrite(PIN_STBY, LOW);
 }
@@ -168,7 +176,7 @@ void loop() {
   if (agora - ant < 20000) return;
   float dt = lim((agora - ant) * 1e-6f, 0.015f, 0.04f);      // se a rede atrasar o laço, o passo não dá salto
   ant = agora;
-  bat.passo(analogReadMilliVolts(PIN_VBAT) * 1e-3f * VBAT_FATOR, dt);
+  bat.passo(le_bateria(), dt);
   for (int s = 0; s < 2; s++) {
     long e = enc[s];
     float w = (e - e_ant[s]) * SINAL_ENC[s] * 6.2831853f / CONTAGENS_POR_VOLTA / dt;
@@ -182,5 +190,5 @@ void loop() {
   if (!escreve_servos()) { desarma("I2C falhou"); return; }
   float u[2];
   for (int s = 0; s < 2; s++) { u[s] = pi_[s].passo(bot.alvo.roda[s], med[s], dt, MOTOR_RAD_S_MAX); motor(s, u[s]); }
-  if (trava.passo(u, med, dt)) desarma("roda travada ou encoder sem sinal");
+  if (trava.passo(u, bot.alvo.roda, med, dt)) desarma("roda travada ou encoder sem sinal");
 }

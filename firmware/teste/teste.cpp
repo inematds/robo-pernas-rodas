@@ -78,11 +78,26 @@ int main(int n, char** a) {
   for (int i = 0; i < 400; i++) b.passo(10.2f, .02f);
   ok = b.estado == Bateria::CORTE; for (int i = 0; i < 400; i++) b.passo(12.3f, .02f);
   TESTE("bateria: corte so sai com bateria carregada", ok && b.estado == Bateria::OK);
-  Travada tv; float forca[2] = {.6f, .6f}, gira[2] = {1, 1}, presa[2] = {1, 0}; bool cedo = false, tarde = false;
-  for (int i = 0; i < 200; i++) cedo |= tv.passo(forca, gira, .02f);
-  for (int i = 0; i < 40; i++) cedo |= tv.passo(forca, presa, .02f);
-  for (int i = 0; i < 20; i++) tarde |= tv.passo(forca, presa, .02f);
-  TESTE("roda travada: desarma em 1 s, e nao antes", !cedo && tarde);
+  auto presa_em = [](float pedido, bool presa) {           // roda com o PI de verdade; devolve em quantos segundos desarma
+    ControlePI c; Travada tv; float w = 0;
+    for (int i = 0; i < 1000; i++) {
+      float u = c.passo(pedido, w, .02f, 12.57f), uu[2] = {u, u}, al[2] = {pedido, pedido};
+      if (!presa) w += ((u * 12.57f * .8f) - w) * .02f / .08f;
+      float md[2] = {pedido, w};
+      if (tv.passo(uu, al, md, .02f)) return (i + 1) * .02f;
+    }
+    return 99.f;
+  };
+  printf("       roda presa: desarma em %.1f s a 40 mm/s, %.1f s a 14 mm/s, %.1f s a 200 mm/s\n", presa_em(1, true), presa_em(.35f, true), presa_em(5, true));
+  TESTE("roda travada: desarma em ate 3,1 s", presa_em(1, true) < 3.1f && presa_em(.35f, true) < 3.1f && presa_em(5, true) < 3.1f);
+  TESTE("roda livre nunca desarma", presa_em(1, false) > 90 && presa_em(.35f, false) > 90 && presa_em(5, false) > 90);
+  auto pulso_ = [](float v0, float v1, long por_tick) {       // tensão cai de v0 para v1 no meio do pulso
+    PulsoTeste q; PulsoTeste::Fim f_ = q.passo(v0, 0, 0); int k = 0;
+    while (f_ == PulsoTeste::SEGUE) { k++; f_ = q.passo(k < 10 ? v0 : v1, k * por_tick, .02f); }
+    return f_;
+  };
+  TESTE("teste de motor: normal, queda de tensao, bateria baixa antes, roda presa",
+        pulso_(12, 11.5f, 5) == PulsoTeste::OK && pulso_(12, 9, 5) == PulsoTeste::BATERIA && pulso_(9, 9, 5) == PulsoTeste::BATERIA && pulso_(12, 12, 0) == PulsoTeste::PRESA);
   ControlePI p; float w = 0; for (int i = 0; i < 300; i++) { float u = p.passo(1.0f, w, .02f, 12.57f); w += ((u * 12.57f * .8f) - w) * .02f / .08f; }
   printf("       PI: pediu 1,00 rad/s, ficou em %.3f\n", w);
   TESTE("PI segura 1 rad/s com motor 20% mais fraco", fabsf(w - 1) < .05f);

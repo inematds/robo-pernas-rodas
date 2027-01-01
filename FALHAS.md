@@ -2,6 +2,7 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2027-01-01 | Conferência reprovou (7/10): o teste `z` não relia a bateria, e o aviso de roda presa valia menos do que dizia | pulso de teste que se interrompe (`PulsoTeste`), segunda regra de roda presa e texto com o limite real | prompt |
 | 2027-01-01 | Revisor reprovou (6/10): corte por bateria baixa não valia com o robô desarmado, e `c` e `z` moviam servo e motor | checagem da bateria antes de qualquer força, e corte antes da saída antecipada | prompt |
 | 2027-01-01 | O manual prometia que o fusível de 10 A protegia servo travado a 12,6 A; fusível pode demorar minutos | texto corrigido e desarme automático para roda travada | prompt |
 | 2027-01-01 | Teste de bancada mandava ligar só o ESP32 e esperar resposta da outra placa, e deixava USB e 5 V juntos | lista dos 5 fios e regra "uma fonte só no ESP32" | prompt |

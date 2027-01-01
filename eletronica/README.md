@@ -67,7 +67,8 @@ Por que conversor de 10 A: o pior uso previsto pede 6,2 A. Com 10 A sobra margem
 - LiPo não perdoa: carregue em carregador próprio, com balanceador, numa superfície que não pega fogo, com você por perto.
 - O fusível fica **a menos de 10 cm** da bateria. Ele existe para o **curto-circuito**, quando passam dezenas de amperes e ele abre rápido.
 - **O fusível não protege os servos travados.** Um fusível de 10 A pode aguentar 12 A por minutos. Robô preso, servo zumbindo ou cheiro de quente: aperte DESARMAR ou o interruptor. O programa não sabe quando um servo trava.
-- Roda travada o programa percebe: se ela recebe força e não gira por 1 segundo, ele desarma tudo.
+- **Roda presa, com o robô armado:** o programa desarma tudo em até 3 segundos, desde que a velocidade pedida passe de 12 mm/s. Abaixo disso ele não percebe. Não conte só com ele: viu a roda presa, desarme.
+- **No teste de motor (`z`)**, cada pulso dura no máximo 0,7 segundo. Ele para antes se a bateria cair ou se a roda não girar.
 - Abaixo de 10,5 V ele não arma, não centra os servos e não testa motor. Já ligado, solta tudo se ficar 2 segundos abaixo de 9,9 V (3,3 V por célula). Ponha também um alarme de célula, daqueles que apitam.
 - Solde e mexa em fios com a bateria desconectada.
 
@@ -90,7 +91,7 @@ arduino-cli core install esp32:esp32@3.3.12 --additional-urls $URL   # a versão
 arduino-cli compile --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 # 4. a porta: ligue o cabo USB e veja o nome (ttyUSB0, ttyACM0, cu.usbserial…)
 arduino-cli board list
-PORTA=/dev/ttyUSB0
+PORTA=<a porta que apareceu na lista>      # por exemplo /dev/ttyACM0
 arduino-cli upload -p $PORTA --fqbn esp32:esp32:esp32 firmware/robo_pernas_rodas
 arduino-cli monitor -p $PORTA -c baudrate=115200
 ```
@@ -135,7 +136,7 @@ No celular: entre na rede `robo-pernas-rodas` e abra `http://192.168.4.1`. Segur
 ## Testado sem hardware
 
 ```bash
-bash firmware/teste/rodar.sh                 # 22 testes da lógica, no PC
+bash firmware/teste/rodar.sh                 # 24 testes da lógica, no PC
 .venv/bin/python cad/conferir_firmware.py    # passa a trajetória do programa pelo desenho 3D
 ```
 
