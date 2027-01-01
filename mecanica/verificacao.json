@@ -1,0 +1,251 @@
+{
+ "malhas": {
+  "chassi": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    171.0,
+    116.6,
+    32.7
+   ],
+   "partes": 1,
+   "apoio_mm2": 15907,
+   "balanco_mm2": 823
+  },
+  "deck": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    64.0,
+    116.0,
+    3.0
+   ],
+   "partes": 1,
+   "apoio_mm2": 6560,
+   "balanco_mm2": 0
+  },
+  "capa": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    136.6,
+    124.0,
+    64.0
+   ],
+   "partes": 1,
+   "apoio_mm2": 6710,
+   "balanco_mm2": 418
+  },
+  "coxa-esq": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    67.8,
+    62.5,
+    32.7
+   ],
+   "partes": 1,
+   "apoio_mm2": 1940,
+   "balanco_mm2": 130
+  },
+  "coxa-dir": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    67.8,
+    62.5,
+    32.7
+   ],
+   "partes": 1,
+   "apoio_mm2": 1940,
+   "balanco_mm2": 130
+  },
+  "femur": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    90.0,
+    62.5,
+    30.0
+   ],
+   "partes": 1,
+   "apoio_mm2": 1233,
+   "balanco_mm2": 439
+  },
+  "canela-esq": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    154.5,
+    32.3,
+    32.7
+   ],
+   "partes": 1,
+   "apoio_mm2": 3883,
+   "balanco_mm2": 0
+  },
+  "canela-dir": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    154.5,
+    32.3,
+    32.7
+   ],
+   "partes": 1,
+   "apoio_mm2": 3883,
+   "balanco_mm2": 0
+  },
+  "canela-tampa-esq": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    80.9,
+    25.1,
+    2.8
+   ],
+   "partes": 1,
+   "apoio_mm2": 1582,
+   "balanco_mm2": 0
+  },
+  "canela-tampa-dir": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    80.9,
+    25.1,
+    2.8
+   ],
+   "partes": 1,
+   "apoio_mm2": 1582,
+   "balanco_mm2": 0
+  },
+  "ponteira": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    26.0,
+    12.0,
+    9.8
+   ],
+   "partes": 1,
+   "apoio_mm2": 174,
+   "balanco_mm2": 87
+  },
+  "perna-roda": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    115.0,
+    62.5,
+    32.0
+   ],
+   "partes": 1,
+   "apoio_mm2": 1732,
+   "balanco_mm2": 376
+  },
+  "roda": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    74.4,
+    74.4,
+    23.8
+   ],
+   "partes": 1,
+   "apoio_mm2": 3410,
+   "balanco_mm2": 33
+  },
+  "pneu": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    79.9,
+    79.9,
+    22.0
+   ],
+   "partes": 1,
+   "apoio_mm2": 842,
+   "balanco_mm2": 0
+  },
+  "rodizio": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    26.0,
+    26.0,
+    36.3
+   ],
+   "partes": 1,
+   "apoio_mm2": 514,
+   "balanco_mm2": 16
+  },
+  "cupom": {
+   "fechada": true,
+   "cabe": true,
+   "dim": [
+    95.5,
+    26.6,
+    17.0
+   ],
+   "partes": 1,
+   "apoio_mm2": 2408,
+   "balanco_mm2": 0
+  }
+ },
+ "poses": 154,
+ "interferencias": {},
+ "folga_minima": [
+  1.0,
+  "femur × canela-dir em em pé"
+ ],
+ "passo": [
+  {
+   "altura_quadril": 112,
+   "passo": 40.0,
+   "margem_mm": 11.5,
+   "menor_apoio": 0.077,
+   "massa_g": 1904,
+   "cm": [
+    81.1,
+    -0.7,
+    -5.9
+   ],
+   "torque_kgfcm": {
+    "coxa": 6.43,
+    "joelho": 2.7,
+    "quadril": 3.2
+   }
+  },
+  {
+   "altura_quadril": 120,
+   "passo": 40.0,
+   "margem_mm": 14.1,
+   "menor_apoio": 0.096,
+   "massa_g": 1904,
+   "cm": [
+    84.5,
+    -0.8,
+    -8.7
+   ],
+   "torque_kgfcm": {
+    "coxa": 6.04,
+    "joelho": 2.59,
+    "quadril": 2.05
+   }
+  }
+ ],
+ "servo_stall_kgfcm_6V": 32.0,
+ "roda": {
+  "margem_mm": 16.7,
+  "cm": [
+   70.8,
+   -0.1,
+   13.4
+  ],
+  "carga_esfera_pct": 79,
+  "ponta_acima_do_chao": 45.8
+ },
+ "massa_total_g": 1904,
+ "tudo_passou": true
+}

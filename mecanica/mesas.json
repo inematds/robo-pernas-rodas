@@ -1,0 +1,87 @@
+[
+ {
+  "mesa": "01-cupom",
+  "pecas": [
+   "cupom"
+  ],
+  "material": "PETG",
+  "filamento_g": 16,
+  "altura": 17.0
+ },
+ {
+  "mesa": "02-chassi",
+  "pecas": [
+   "chassi",
+   "rodizio"
+  ],
+  "material": "PETG",
+  "filamento_g": 194,
+  "altura": 36.3
+ },
+ {
+  "mesa": "03-pernas-da-frente",
+  "pecas": [
+   "coxa-esq",
+   "coxa-dir",
+   "femur",
+   "femur"
+  ],
+  "material": "PETG",
+  "filamento_g": 164,
+  "altura": 32.7
+ },
+ {
+  "mesa": "04-canelas",
+  "pecas": [
+   "canela-esq",
+   "canela-dir",
+   "canela-tampa-esq",
+   "canela-tampa-dir"
+  ],
+  "material": "PETG",
+  "filamento_g": 124,
+  "altura": 32.7
+ },
+ {
+  "mesa": "05-pernas-de-tras-e-rodas",
+  "pecas": [
+   "perna-roda",
+   "roda",
+   "perna-roda",
+   "roda"
+  ],
+  "material": "PETG",
+  "filamento_g": 182,
+  "altura": 32.0
+ },
+ {
+  "mesa": "06-prateleira",
+  "pecas": [
+   "deck"
+  ],
+  "material": "PETG",
+  "filamento_g": 21,
+  "altura": 3.0
+ },
+ {
+  "mesa": "07-capa",
+  "pecas": [
+   "capa"
+  ],
+  "material": "PETG",
+  "filamento_g": 66,
+  "altura": 64.0
+ },
+ {
+  "mesa": "08-borracha-TPU",
+  "pecas": [
+   "pneu",
+   "pneu",
+   "ponteira",
+   "ponteira"
+  ],
+  "material": "TPU",
+  "filamento_g": 39,
+  "altura": 22.0
+ }
+]

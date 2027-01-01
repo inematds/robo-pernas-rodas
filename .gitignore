@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+/componentes/
+longrun/
+firmware/build/
+*.blend1
