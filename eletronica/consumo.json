@@ -1,0 +1,37 @@
+{
+ "parado em pé": {
+  "servos_A_em_6V": 0.99,
+  "motores_A": 0,
+  "bateria_A": 0.79,
+  "potencia_W": 8.7,
+  "autonomia_min": 134
+ },
+ "modo PASSO": {
+  "servos_A_em_6V": 2.04,
+  "motores_A": 0.24,
+  "bateria_A": 1.69,
+  "potencia_W": 18.8,
+  "autonomia_min": 62
+ },
+ "modo RODA": {
+  "servos_A_em_6V": 0.3,
+  "motores_A": 0.4,
+  "bateria_A": 0.75,
+  "potencia_W": 8.3,
+  "autonomia_min": 141
+ },
+ "esforço (2 servos travados, 2 motores travados)": {
+  "servos_A_em_6V": 6.24,
+  "motores_A": 1.8,
+  "bateria_A": 5.92,
+  "potencia_W": 65.8,
+  "autonomia_min": 18
+ },
+ "tudo travado ao mesmo tempo": {
+  "servos_A_em_6V": 16.8,
+  "motores_A": 1.8,
+  "bateria_A": 12.64,
+  "potencia_W": 140.3,
+  "autonomia_min": 8
+ }
+}

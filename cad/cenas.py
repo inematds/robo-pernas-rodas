@@ -26,21 +26,19 @@ def itens(q, filtro=lambda n, g: True, desloca=None, alfa=None):
 
 def explode(n, g, A):
     lado = 1 if g.endswith("e") else -1
-    d = {"corpo": (0, 0, 0), "coxa": (55, 45 * lado, 0), "femur": (115, 75 * lado, 40), "canela": (165, 110 * lado, -40), "tras": (-45, 70 * lado, -50), "roda": (-45, 130 * lado, -50)}
+    d = {"corpo": (0, 0, 0), "coxa": (28, 26 * lado, 0), "femur": (62, 62 * lado, 34), "canela": (92, 100 * lado, -6), "tras": (-38, 40 * lado, -22), "roda": (-38, 78 * lado, -22)}
     v = np.array(d["corpo" if g == "corpo" else g[:-1]], float)
-    v += {"capa": (0, 0, 130), "deck": (0, 0, 52), "rodizio": (0, 0, -50), "*esfera": (0, 0, -75), "*bateria": (0, 0, 26), "pneu": (0, 45 * lado, 0)}.get(n, (0, 0, 0))
+    v += {"capa": (0, 0, 100), "deck": (0, 0, 46), "rodizio": (0, 0, -22), "*esfera": (0, 0, -36), "*bateria": (0, 62, 0), "pneu": (0, 30 * lado, 0)}.get(n, (0, 0, 0))
     if n in ("*esp32", "*pca9685", "*ponte-h", "*ubec", "*buck5"):
-        v += (0, 0, 75)
+        v += (0, 0, 60)
     if n == "*servo":
-        v += 50 * A[:3, 2] if g != "corpo" else 42 * A[:3, 2]
-    if n == "*horn":
-        v += 22 * A[:3, 2] if False else 0
+        v += 44 * A[:3, 2] if g != "corpo" else 40 * A[:3, 2]
     if n.startswith("canela-tampa"):
-        v += 45 * A[:3, 2] * (1 if g.endswith("e") else -1) * (1 if g.endswith("e") else -1)
+        v += 22 * A[:3, 2]
     if n == "ponteira":
-        v += 30 * A[:3, 0]
+        v += 14 * A[:3, 0]
     if n == "*motor":
-        v += -60 * A[:3, 2] * 1
+        v += -8 * A[:3, 2]
     return v
 
 
@@ -74,14 +72,14 @@ def cenas():
     for n, f, az, el in P:
         C["passo-" + n] = dict(itens=itens(b, f), az=az, el=el, res=[1400, 1050])
     for i in C:
-        C[i]["saida"] = f"{IMG}/{i}.jpg"
+        C[i]["saida"] = f"{IMG}/blender/{i}.jpg"
     return C
 
 
 if __name__ == "__main__":
-    os.makedirs(IMG, exist_ok=True)
-    args = [a for a in sys.argv[1:] if a[0] != "-"]
-    C = {n: c for n, c in cenas().items() if not args or any(n.startswith(a) for a in args)}
+    os.makedirs(f"{IMG}/blender", exist_ok=True)
+    args = [a for a in sys.argv[1:] if a[0] != "-"] or ["robo-passo", "robo-roda", "explodido"]
+    C = {n: c for n, c in cenas().items() if any(n.startswith(a) for a in args)}
     os.makedirs("/tmp/rpr/cenas", exist_ok=True)
 
     def roda(x):

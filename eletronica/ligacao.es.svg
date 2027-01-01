@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 700" font-family="Inter,Arial,sans-serif">
+<style>.n{fill:#fff;font-size:16px;font-weight:700;text-anchor:middle}.s{fill:#cbd5e1;font-size:13px;text-anchor:middle}.p{fill:#e5e7eb;font-size:12px;text-anchor:middle;paint-order:stroke;stroke:#0c0c10;stroke-width:5px}.l{fill:#e5e7eb;font-size:14px}</style><defs>
+<marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef4444"/></marker>
+<marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FACC15"/></marker>
+<marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fb923c"/></marker>
+<marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+</defs><rect width="1260" height="700" fill="#0c0c10"/><text x="30" y="48" fill="#FACC15" font-size="26" font-weight="800">Conexión eléctrica</text>
+<path d="M190,127.0 L230,127.0" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#m0)"/>
+<path d="M390,127.0 L430,127.0" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#m0)"/>
+<path d="M590,127.0 L660,127.0" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#m0)"/>
+<path d="M510.0,164 L510.0,260" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#m0)"/>
+<path d="M600,127 L625,127 L625,505 L660,505" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#m0)"/>
+<path d="M480,164 L480,210 L310,210 L310.0,260" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#m0)"/>
+<path d="M820,127.0 L860,127.0" fill="none" stroke="#FACC15" stroke-width="3.5" marker-end="url(#m1)"/>
+<path d="M1020,127.0 L1060,127.0" fill="none" stroke="#FACC15" stroke-width="3.5" marker-end="url(#m1)"/>
+<path d="M590,297.0 L660,320" fill="none" stroke="#fb923c" stroke-width="3.5" marker-end="url(#m2)"/>
+<path d="M540,334 L540,400 L1010,400 L1010,445 L1060,445" fill="none" stroke="#fb923c" stroke-width="3.5" marker-end="url(#m2)"/>
+<path d="M1010,445 L1010,562 L1060,562" fill="none" stroke="#fb923c" stroke-width="3.5" marker-end="url(#m2)"/>
+<path d="M820,325 L940,325 L940.0,164" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#m3)"/>
+<path d="M740.0,374 L740.0,480" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#m3)"/>
+<path d="M310,334 L310,390 L700,390 L700,374" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#m3)"/>
+<path d="M820,517.0 L940,517 L940,457 L1060,457.0" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#m0)"/>
+<path d="M940,517 L940,585 L1060,585" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#m0)"/>
+<path d="M1220,457 L1240,457 L1240,650 L1140,650" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#m3)"/>
+<path d="M1140,614 L1140,650 L510,650 L510.0,554" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#m3)"/>
+<path d="M510.0,480 L510,360 L660,360" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#m3)"/>
+
+
+
+
+
+
+<text x="840.0" y="120.0" class="p">V+</text>
+
+<text x="625.0" y="301.5" class="p">5V</text>
+
+
+<text x="942.0" y="320.0" class="p">SDA 21 · SCL 22 · OE 4</text>
+<text x="740.0" y="454.0" class="p">GPIO 13 14 25 26 27 32 33</text>
+<text x="310.0" y="361.0" class="p">GPIO 36</text>
+
+
+
+<text x="1164.0" y="637.0" class="p">A · B</text>
+<text x="510.0" y="389.0" class="p">GPIO 34 35 18 19</text>
+<rect x="30" y="90" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="110.0" y="123" class="n">Batería LiPo 3S</text><text x="110.0" y="145" class="s">11,1 V · XT60</text>
+<rect x="230" y="90" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="310.0" y="123" class="n">Fusible</text><text x="310.0" y="145" class="s">10 A</text>
+<rect x="430" y="90" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="510.0" y="123" class="n">Interruptor</text><text x="510.0" y="145" class="s">10 A CC</text>
+<rect x="660" y="90" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="740.0" y="123" class="n">Convertidor 6 V</text><text x="740.0" y="145" class="s">10 A o más</text>
+<rect x="1060" y="90" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="1140.0" y="123" class="n">8 servos</text><text x="1140.0" y="145" class="s">canales 0 a 7</text>
+<rect x="860" y="90" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="940.0" y="123" class="n">PCA9685</text><text x="940.0" y="145" class="s">8 servos</text>
+<rect x="430" y="260" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="510.0" y="293" class="n">Convertidor 5 V</text><text x="510.0" y="315" class="s">3 A</text>
+<rect x="230" y="260" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="310.0" y="293" class="n">Divisor</text><text x="310.0" y="315" class="s">100k / 22k</text>
+<rect x="660" y="300" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="740.0" y="333" class="n">ESP32</text><text x="740.0" y="355" class="s">DevKit</text>
+<rect x="660" y="480" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="740.0" y="513" class="n">TB6612FNG</text><text x="740.0" y="535" class="s">puente H</text>
+<rect x="430" y="480" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="510.0" y="513" class="n">4 divisores</text><text x="510.0" y="535" class="s">10k / 20k</text>
+<rect x="1060" y="420" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="1140.0" y="453" class="n">Motor + encoder</text><text x="1140.0" y="475" class="s">IZQUIERDO</text>
+<rect x="1060" y="540" width="160" height="74" rx="12" fill="#1b1c22" stroke="#4b5563" stroke-width="2"/><text x="1140.0" y="573" class="n">Motor + encoder</text><text x="1140.0" y="595" class="s">DERECHO</text>
+<rect x="30" y="420" width="26" height="5" fill="#ef4444"/><text x="66" y="428" class="l">batería (11,1 V)</text>
+<rect x="30" y="448" width="26" height="5" fill="#FACC15"/><text x="66" y="456" class="l">6 V de los servos</text>
+<rect x="30" y="476" width="26" height="5" fill="#fb923c"/><text x="66" y="484" class="l">5 V</text>
+<rect x="30" y="504" width="26" height="5" fill="#38bdf8"/><text x="66" y="512" class="l">señal</text>
+<text x="30" y="684" class="l">Todos los negativos (GND) van unidos: batería, convertidores, ESP32, PCA9685, TB6612 y encoders.</text></svg>

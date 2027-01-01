@@ -24,7 +24,7 @@ def horn():
 
 
 def pino():
-    """Conjunto do lado do rolamento: porca presa no berço, arruela, rolamento e parafuso M3 x 12."""
+    """Conjunto do lado do rolamento: porca presa no berço, arruela, rolamento e parafuso M3 x 10."""
     return soma(cil(ROL_D, G_ZI1 - ROL_E, G_ZI1), cil(5, G_ZI1, -FUNDO), cil(3, -13, 0), cil(5.5, -13, G_ZI1 - ROL_E))
 
 
